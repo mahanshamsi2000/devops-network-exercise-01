@@ -1,0 +1,32 @@
+==============================================
+ Firewall Rules
+ Host : mahan-virtual-machine
+ Date : 2026-12-13 11:23:32
+ SSH allowed from: 192.168.75.0/24
+==============================================
+
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.168.75.0/24            # SSH from local net
+[ 2] 80/tcp                     ALLOW IN    Anywhere                   # HTTP
+[ 3] 443/tcp                    ALLOW IN    Anywhere                   # HTTPS
+[ 4] 80/tcp (v6)                ALLOW IN    Anywhere (v6)              # HTTP
+[ 5] 443/tcp (v6)               ALLOW IN    Anywhere (v6)              # HTTPS
+
+
+--- verbose (default policies) ---
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.168.75.0/24            # SSH from local net
+80/tcp                     ALLOW IN    Anywhere                   # HTTP
+443/tcp                    ALLOW IN    Anywhere                   # HTTPS
+80/tcp (v6)                ALLOW IN    Anywhere (v6)              # HTTP
+443/tcp (v6)               ALLOW IN    Anywhere (v6)              # HTTPS
+
