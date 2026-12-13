@@ -1,0 +1,1261 @@
+  951  2026-12-13 09:28:43  vim README.md 
+  952  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh 
+  953  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh 
+  954  2026-12-13 09:28:43  mkdir -p tests/fixtures
+  955  2026-12-13 09:28:43  cat > tests/fixtures/passwd <<'EOF'
+  956  2026-12-13 09:28:43  root:x:0:0:root:/root:/bin/bash
+  957  2026-12-13 09:28:43  alice:x:1000:1000:Alice:/home/alice:/bin/bash
+  958  2026-12-13 09:28:43  bob:x:1001:1001:Bob:/home/bob:/usr/bin/zsh
+  959  2026-12-13 09:28:43  service:x:998:998:Service:/nonexistent:/usr/sbin/nologin
+  960  2026-12-13 09:28:43  charlie:x:1002:1002:Charlie:/home/charlie:/bin/bash
+  961  2026-12-13 09:28:43  dana:x:1003:1003:Dana:/home/dana:/bin/sh
+  962  2026-12-13 09:28:43  EOF
+  963  2026-12-13 09:28:43  cat > tests/fixtures/group <<'EOF'
+  964  2026-12-13 09:28:43  root:x:0:
+  965  2026-12-13 09:28:43  daemon:x:1:
+  966  2026-12-13 09:28:43  adm:x:4:syslog,alice
+  967  2026-12-13 09:28:43  sudo:x:27:alice
+  968  2026-12-13 09:28:43  users:x:100:
+  969  2026-12-13 09:28:43  developers:x:1000:alice,bob
+  970  2026-12-13 09:28:43  qa:x:1001:charlie
+  971  2026-12-13 09:28:43  docker:x:998:alice
+  972  2026-12-13 09:28:43  EOF
+  973  2026-12-13 09:28:43  cat > tests/fixtures/hosts <<'EOF'
+  974  2026-12-13 09:28:43  127.0.0.1 localhost
+  975  2026-12-13 09:28:43  127.0.1.1 audit-test
+  976  2026-12-13 09:28:43  ::1 localhost ip6-localhost ip6-loopback
+  977  2026-12-13 09:28:43  EOF
+  978  2026-12-13 09:28:43  ls
+  979  2026-12-13 09:28:43  cd tests/
+  980  2026-12-13 09:28:43  vim system_audit_enhanced.bats
+  981  2026-12-13 09:28:43  ls
+  982  2026-12-13 09:28:43  cat system_audit_enhanced.bats 
+  983  2026-12-13 09:28:43  bats system_audit_enhanced.bats 
+  984  2026-12-13 09:28:43  ls
+  985  2026-12-13 09:28:43  cd fixtures/
+  986  2026-12-13 09:28:43  ls
+  987  2026-12-13 09:28:43  vim group 
+  988  2026-12-13 09:28:43  ls
+  989  2026-12-13 09:28:43  cd ..
+  990  2026-12-13 09:28:43  ls
+  991  2026-12-13 09:28:43  cd tests/
+  992  2026-12-13 09:28:43  ls
+  993  2026-12-13 09:28:43  @test "group summary contains the first three and last two lines" {
+  994  2026-12-13 09:28:43  }
+  995  2026-12-13 09:28:43  ls
+  996  2026-12-13 09:28:43  vim system_audit_enhanced.bats 
+  997  2026-12-13 09:28:43  bats system_audit_enhanced.bats 
+  998  2026-12-13 09:28:43  vim system_audit_enhanced.bats 
+  999  2026-12-13 09:28:43  ls
+ 1000  2026-12-13 09:28:43  bats system_audit_enhanced.bats 
+ 1001  2026-12-13 09:28:43  ls
+ 1002  2026-12-13 09:28:43  cd ..
+ 1003  2026-12-13 09:28:43  ls
+ 1004  2026-12-13 09:28:43  ./system_audit_enhanced.sh 
+ 1005  2026-12-13 09:28:43  tree ~/exam_results/
+ 1006  2026-12-13 09:28:43  cd /etc/
+ 1007  2026-12-13 09:28:43  cd ~/exam_results/
+ 1008  2026-12-13 09:28:43  ls
+ 1009  2026-12-13 09:28:43  cd audit-enhanced/
+ 1010  2026-12-13 09:28:43  ls
+ 1011  2026-12-13 09:28:43  ls -alu
+ 1012  2026-12-13 09:28:43  vim bash_users.txt 
+ 1013  2026-12-13 09:28:43  cat conf_files.txt 
+ 1014  2026-12-13 09:28:43  ls
+ 1015  2026-12-13 09:28:43  ls -l
+ 1016  2026-12-13 09:28:43  cat cwd.txt 
+ 1017  2026-12-13 09:28:43  cat group_summary.txt 
+ 1018  2026-12-13 09:28:43  vim mahan.sh
+ 1019  2026-12-13 09:28:43  ls
+ 1020  2026-12-13 09:28:43  tpp
+ 1021  2026-12-13 09:28:43  top
+ 1022  2026-12-13 09:28:43  htop 
+ 1023  2026-12-13 09:28:43  iotop
+ 1024  2026-12-13 09:28:43  sudo iotop
+ 1025  2026-12-13 09:28:43  ls -alu
+ 1026  2026-12-13 09:28:43  tail -f users.txt 
+ 1027  2026-12-13 09:28:43  tail -f top_logs.txt 
+ 1028  2026-12-13 09:28:43  nano
+ 1029  2026-12-13 09:28:43  ls
+ 1030  2026-12-13 09:28:43  rm ll
+ 1031  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/
+ 1032  2026-12-13 09:28:43  ls
+ 1033  2026-12-13 09:28:43  cd projects/
+ 1034  2026-12-13 09:28:43  ls
+ 1035  2026-12-13 09:28:43  cd 01-basic-audit/
+ 1036  2026-12-13 09:28:43  ls
+ 1037  2026-12-13 09:28:43  cd enhanced/
+ 1038  2026-12-13 09:28:43  ls
+ 1039  2026-12-13 09:28:43  nano tests/system_audit_enhanced.bats 
+ 1040  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/
+ 1041  2026-12-13 09:28:43  ls
+ 1042  2026-12-13 09:28:43  cd projects/01-basic-audit/
+ 1043  2026-12-13 09:28:43  cd enhanced/
+ 1044  2026-12-13 09:28:43  ls
+ 1045  2026-12-13 09:28:43  vim tests/system_audit_enhanced.bats
+ 1046  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1047  2026-12-13 09:28:43  vim tests/system_audit_enhanced.bats
+ 1048  2026-12-13 09:28:43  find "$LOG_ROOT" -type f -printf '%s\t%p\n'
+ 1049  2026-12-13 09:28:43  vim tests/system_audit_enhanced.bats
+ 1050  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1051  2026-12-13 09:28:43  vim tests/system_audit_enhanced.bats
+ 1052  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1053  2026-12-13 09:28:43  find "$LOG_ROOT" -type f -printf '%s\t%p\n'
+ 1054  2026-12-13 09:28:43  ls
+ 1055  2026-12-13 09:28:43  vim system_audit_enhanced.sh 
+ 1056  2026-12-13 09:28:43  vi tests/system_audit_enhanced.bats
+ 1057  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1058  2026-12-13 09:28:43  vi tests/system_audit_enhanced.bats
+ 1059  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh
+ 1060  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh
+ 1061  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1062  2026-12-13 09:28:43  nano tests/system_audit_enhanced.bats
+ 1063  2026-12-13 09:28:43  ls
+ 1064  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh
+ 1065  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh
+ 1066  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1067  2026-12-13 09:28:43  realpath 
+ 1068  2026-12-13 09:28:43  nano system_audit_enhanced.sh 
+ 1069  2026-12-13 09:28:43  vim system_audit_enhanced.sh 
+ 1070  2026-12-13 09:28:43  vim tests/system_audit_enhanced.bats
+ 1071  2026-12-13 09:28:43  tail -10 tests/system_audit_enhanced.bats
+ 1072  2026-12-13 09:28:43  ls
+ 1073  2026-12-13 09:28:43  vim README.md 
+ 1074  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh
+ 1075  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh
+ 1076  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1077  2026-12-13 09:28:43  vim README.md 
+ 1078  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1079  2026-12-13 09:28:43  nano system_audit_enhanced.sh 
+ 1080  2026-12-13 09:28:43  vim system_audit_enhanced.sh 
+ 1081  2026-12-13 09:28:43  ls -l
+ 1082  2026-12-13 09:28:43  sudo vim system_audit_enhanced.sh 
+ 1083  2026-12-13 09:28:43  vim tests/system_audit_enhanced.bats
+ 1084  2026-12-13 09:28:43  vim README.md 
+ 1085  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh
+ 1086  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh
+ 1087  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1088  2026-12-13 09:28:43  ./system_audit_enhanced.sh 
+ 1089  2026-12-13 09:28:43  stat -c '%a %n' "$HOME/exam_results/audit-enhanced" "$HOME/exam_results/audit-enhanced/users.txt" "$HOME/exam_results/audit-enhanced/hosts.bak" "$HOME/exam_results/MahanShamsi_linux__01_enhanced.zip"
+ 1090  2026-12-13 09:28:43  vim system_audit_enhanced.sh 
+ 1091  2026-12-13 09:28:43  vim tests/system_audit_enhanced.bats
+ 1092  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh
+ 1093  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh
+ 1094  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1095  2026-12-13 09:28:43  ./system_audit_enhanced.sh 
+ 1096  2026-12-13 09:28:43  stat -c '%a %n' "$HOME/exam_results/audit-enhanced" "$HOME/exam_results/audit-enhanced/users.txt" "$HOME/exam_results/audit-enhanced/hosts.bak" "$HOME/exam_results/MahanShamsi_linux__01_enhanced.zip"
+ 1097  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/01-basic-audit/enhanced
+ 1098  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh
+ 1099  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh
+ 1100  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1101  2026-12-13 09:28:43  cat ~/exam_results/audit-enhanced/warnings.log
+ 1102  2026-12-13 09:28:43  vim system_audit_enhanced.sh 
+ 1103  2026-12-13 09:28:43  vim README.md 
+ 1104  2026-12-13 09:28:43  vim tests/system_audit_enhanced.bats
+ 1105  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1106  2026-12-13 09:28:43  vim README.md 
+ 1107  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh
+ 1108  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh
+ 1109  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1110  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1111  2026-12-13 09:28:43  git diff --check
+ 1112  2026-12-13 09:28:43  git status
+ 1113  2026-12-13 09:28:43  git add projects/01-basic-audit/enhanced
+ 1114  2026-12-13 09:28:43  git commit -m "Complete enhanced system audit with 20 automated tests"
+ 1115  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1116  2026-12-13 09:28:43  rm projects/01-basic-audit/enhanced/tests/system_audit_enhanced.bats.save
+ 1117  2026-12-13 09:28:43  git add -u
+ 1118  2026-12-13 09:28:43  git commit --amend --no-edit
+ 1119  2026-12-13 09:28:43  git status -sb
+ 1120  2026-12-13 09:28:43  git log -1 --oneline
+ 1121  2026-12-13 09:28:43  git show --stat --oneline HEAD
+ 1122  2026-12-13 09:28:43  git push origin main
+ 1123  2026-12-13 09:28:43  /home/mahan/update_linux_system_audit_lab.py
+ 1124  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/
+ 1125  2026-12-13 09:28:43  git status 
+ 1126  2026-12-13 09:28:43  python3 ~/update_linux_system_audit_lab.py --dry-run
+ 1127  2026-12-13 09:28:43  python3 ~/linux-update/update_linux_system_audit_lab.py --dry-run
+ 1128  2026-12-13 09:28:43  vim ~/linux-update/update_linux_system_audit_lab.py 
+ 1129  2026-12-13 09:28:43  python3 ~/linux-update/update_linux_system_audit_lab.py 
+ 1130  2026-12-13 09:28:43  bash -n projects/01-basic-audit/enhanced/system_audit_enhanced.sh
+ 1131  2026-12-13 09:28:43  shellcheck projects/01-basic-audit/enhanced/system_audit_enhanced.sh4
+ 1132  2026-12-13 09:28:43  bats projects/01-basic-audit/enhanced/tests/system_audit_enhanced.bats
+ 1133  2026-12-13 09:28:43  git diff --check
+ 1134  2026-12-13 09:28:43  git status --short
+ 1135  2026-12-13 09:28:43  shellcheck projects/01-basic-audit/enhanced/system_audit_enhanced.sh
+ 1136  2026-12-13 09:28:43  sed -i 's/[[:blank:]]\+$//' projects/01-basic-audit/README.md
+ 1137  2026-12-13 09:28:43  git diff --check
+ 1138  2026-12-13 09:28:43  git diff --stat
+ 1139  2026-12-13 09:28:43  git status --short
+ 1140  2026-12-13 09:28:43  git diff -- projects/01-basic-audit/enhanced/system_audit_enhanced.sh
+ 1141  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/01-basic-audit/enhanced
+ 1142  2026-12-13 09:28:43  bash -n system_audit_enhanced.sh
+ 1143  2026-12-13 09:28:43  shellcheck system_audit_enhanced.sh
+ 1144  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1145  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1146  2026-12-13 09:28:43  git diff --check
+ 1147  2026-12-13 09:28:43  git status --short
+ 1148  2026-12-13 09:28:43  for file in README.md projects/01-basic-audit/README.md projects/01-basic-audit/enhanced/README.md research/README.md research/references.md benchmarks/README.md benchmarks/methodology.md docs/architecture.md docs/design-decisions.md docs/security.md tests/README.md projects/02-professional-audit/README.md projects/03-benchmark-lab/README.md projects/04-automation-platform/README.md; do     echo;     echo "========== $file ==========";     grep -nE '^#{1,3} ' "$file"; done
+ 1149  2026-12-13 09:28:43  nano projects/01-basic-audit/enhanced/README.md
+ 1150  2026-12-13 09:28:43  systemctl nginx
+ 1151  2026-12-13 09:28:43  ngnix
+ 1152  2026-12-13 09:28:43  nginx
+ 1153  2026-12-13 09:28:43  systemctl nginx
+ 1154  2026-12-13 09:28:43  sudo apt install nginx
+ 1155  2026-12-13 09:28:43  systemctl nginx status 
+ 1156  2026-12-13 09:28:43  clear
+ 1157  2026-12-13 09:28:43  sudo apt update & sudo apt upgrade 
+ 1158  2026-12-13 09:28:43  exit 
+ 1159  2026-12-13 09:28:43  sudo apt update & sudo apt upgrade 
+ 1160  2026-12-13 09:28:43  systemctl status nginx
+ 1161  2026-12-13 09:28:43  clear
+ 1162  2026-12-13 09:28:43  systemctl restart nginx.service 
+ 1163  2026-12-13 09:28:43  systemctl status nginx
+ 1164  2026-12-13 09:28:43  mkdir decops
+ 1165  2026-12-13 09:28:43  ls
+ 1166  2026-12-13 09:28:43  rm decops/
+ 1167  2026-12-13 09:28:43  re -f decops/
+ 1168  2026-12-13 09:28:43  rmdir decops/
+ 1169  2026-12-13 09:28:43  ls
+ 1170  2026-12-13 09:28:43  systemctl is-enabled nginx
+ 1171  2026-12-13 09:28:43  systemctl disable nginx
+ 1172  2026-12-13 09:28:43  systemctl is-enabled nginx
+ 1173  2026-12-13 09:28:43  sudo su
+ 1174  2026-12-13 09:28:43  journalctl -xefu nginx
+ 1175  2026-12-13 09:28:43  clear
+ 1176  2026-12-13 09:28:43  cd /etc
+ 1177  2026-12-13 09:28:43  ls
+ 1178  2026-12-13 09:28:43  clear
+ 1179  2026-12-13 09:28:43  cd ~
+ 1180  2026-12-13 09:28:43  ls
+ 1181  2026-12-13 09:28:43  cat mahann 
+ 1182  2026-12-13 09:28:43  ls -alh
+ 1183  2026-12-13 09:28:43  cd /etc/fstab
+ 1184  2026-12-13 09:28:43  ls /etc
+ 1185  2026-12-13 09:28:43  cat /etc/fstab
+ 1186  2026-12-13 09:28:43  clear
+ 1187  2026-12-13 09:28:43  df -h
+ 1188  2026-12-13 09:28:43  df -i
+ 1189  2026-12-13 09:28:43  df -ih
+ 1190  2026-12-13 09:28:43  lsblk
+ 1191  2026-12-13 09:28:43  ls
+ 1192  2026-12-13 09:28:43  du -sh CH4/
+ 1193  2026-12-13 09:28:43  ls -lah 
+ 1194  2026-12-13 09:28:43  ncdu
+ 1195  2026-12-13 09:28:43  sudo apt install ncdu
+ 1196  2026-12-13 09:28:43  sudo apt update 
+ 1197  2026-12-13 09:28:43  sudo apt upgrade 
+ 1198  2026-12-13 09:28:43  top
+ 1199  2026-12-13 09:28:43  sudo apt upgrade 
+ 1200  2026-12-13 09:28:43  kill -9 5047
+ 1201  2026-12-13 09:28:43  su
+ 1202  2026-12-13 09:28:43  sudo apt install NCDU
+ 1203  2026-12-13 09:28:43  sudo apt install ncdu
+ 1204  2026-12-13 09:28:43  ncdu 
+ 1205  2026-12-13 09:28:43  man fdisk 
+ 1206  2026-12-13 09:28:43  zsh
+ 1207  2026-12-13 09:28:43  sudo apt install zsh
+ 1208  2026-12-13 09:28:43  zsh
+ 1209  2026-12-13 09:28:43  cd ~/Desktop/
+ 1210  2026-12-13 09:28:43  ls
+ 1211  2026-12-13 09:28:43  ./foo
+ 1212  2026-12-13 09:28:43  ! grep -Fxq 'sudo:x:27:alice' "$AUDIT_DIR/group_summary.txt"
+ 1213  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1214  2026-12-13 09:28:43  ! grep -Fxq 'sudo:x:27:alice' "$AUDIT_DIR/group_summary.txt"
+ 1215  2026-12-13 09:28:43  ls
+ 1216  2026-12-13 09:28:43  mkdir -p /tmp/bats_neg
+ 1217  2026-12-13 09:28:43  cat > /tmp/bats_neg/neg.bats <<'EOF'
+ 1218  2026-12-13 09:28:43  @test "negation in the middle" {
+ 1219  2026-12-13 09:28:43      ! true
+ 1220  2026-12-13 09:28:43      echo "continued"
+ 1221  2026-12-13 09:28:43  }
+ 1222  2026-12-13 09:28:43  @test "negation as last command" {
+ 1223  2026-12-13 09:28:43      ! true
+ 1224  2026-12-13 09:28:43  }
+ 1225  2026-12-13 09:28:43  EOF
+ 1226  2026-12-13 09:28:43  bats /tmp/bats_neg/neg.bats
+ 1227  2026-12-13 09:28:43  rm /tmp/bats_neg/neg.bats
+ 1228  2026-12-13 09:28:43  rmdir /tmp/bats_neg
+ 1229  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/01-basic-audit/enhanced
+ 1230  2026-12-13 09:28:43  sed -n '160,175p' tests/system_audit_enhanced.bats
+ 1231  2026-12-13 09:28:43  grep -nE '^[[:space:]]*!' tests/system_audit_enhanced.bats
+ 1232  2026-12-13 09:28:43  ls
+ 1233  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/01-basic-audit/enhanced
+ 1234  2026-12-13 09:28:43  sed -n '100,142p' tests/system_audit_enhanced.bats
+ 1235  2026-12-13 09:28:43  sed -n '176,215p' tests/system_audit_enhanced.bats
+ 1236  2026-12-13 09:28:43  assert_no_exact_line() {
+ 1237  2026-12-13 09:28:43      if grep -Fxq -- "$1" "$2"; then         printf 'unexpected line found in %s: %s\n' "$2" "$1" >&2;         return 1;     fi; }
+ 1238  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1239  2026-12-13 09:28:43  cat >> research/09-bash-testing-and-bats.md <<'EOF'
+ 1240  2026-12-13 09:28:43  ## پیوست: آزمایش دستورهای نفی‌شده و ادعاهای نسخه (بازبینی بعدی)
+ 1241  2026-12-13 09:28:43  ### آزمایش `!` در Bats 1.2.1
+ 1242  2026-12-13 09:28:43  یک فایل آزمایشی مستقل در `/tmp` دو تست داشت: در یکی `! true` وسط بدنه و در دیگری `! true` آخرین دستور بود. نتیجه:
+ 1243  2026-12-13 09:28:43  | تست | نتیجه |
+ 1244  2026-12-13 09:28:43  |:---:|:---:|
+ 1245  2026-12-13 09:28:43  | `! true` وسط بدنه | موفق (انتظار می‌رفت شکست بخورد) |
+ 1246  2026-12-13 09:28:43  | `! true` آخرین دستور | شکست |
+ 1247  2026-12-13 09:28:43  در Bats 1.2.1، دستور نفی‌شده در وسط بدنه تست را رد نمی‌کند. مستندات تغییرات Bats از ‎`run !` در نسخه‌های ۱.۵.۰ و بالاتر برای این منظور یاد می‌کند؛ نسخه‌ی ۱.۲.۱ این پرچم را ندارد، بنابراین باید از `run` و بررسی `$status` یا از تابع کمکی استفاده کرد.
+ 1248  2026-12-13 09:28:43  ### ادعاهای نسخه‌ی تأییدشده با CHANGELOG
+ 1249  2026-12-13 09:28:43  | ادعا | وضعیت |
+ 1250  2026-12-13 09:28:43  |:---:|:---:|
+ 1251  2026-12-13 09:28:43  | `bats_require_minimum_version` از 1.7.0 | تأیید شد |
+ 1252  2026-12-13 09:28:43  | برچسب‌گذاری تست از 1.8.0 | تأیید شد |
+ 1253  2026-12-13 09:28:43  | `run --separate-stderr` از 1.5.0 | تأیید شد |
+ 1254  2026-12-13 09:28:43  | `BATS_TEST_TMPDIR` از 1.4.0 | تأیید شد (در 1.2.1 وجود ندارد؛ برای همین تست‌ها از `mktemp -d` استفاده می‌کنند) |
+ 1255  2026-12-13 09:28:43  | `--errexit` برای `run` از 1.14.0 | تأییدنشده |
+ 1256  2026-12-13 09:28:43  | تاریخ انتشار 1.2.1 و نسخه‌ی پایدار 1.14.0 | تأییدنشده |
+ 1257  2026-12-13 09:28:43  ### اجرای مجموعه‌ی ۲۰ تستی
+ 1258  2026-12-13 09:28:43  در بازبینی، `bats tests/system_audit_enhanced.bats` اجرا شد و خروجی `20 tests, 0 failures` بود.
+ 1259  2026-12-13 09:28:43  EOF
+ 1260  2026-12-13 09:28:43  git add research/09-bash-testing-and-bats.md
+ 1261  2026-12-13 09:28:43  git status -sb
+ 1262  2026-12-13 09:28:43  git commit -m "Research 09: record negated-assertion experiment and verified Bats version claims"
+ 1263  2026-12-13 09:28:43  git push
+ 1264  2026-12-13 09:28:43  refute_found() {     local rc=0;     grep -q "$@" || rc=$?;     case "$rc" in         0) printf 'unexpected match: grep %s\n' "$*" >&2; return 1 ;;         1) return 0 ;;         *) printf 'grep failed (status %s): grep %s\n' "$rc" "$*" >&2; return 1 ;;     esac; }
+ 1265  2026-12-13 09:28:43  mkdir -p /tmp/bats_helper
+ 1266  2026-12-13 09:28:43  cat > /tmp/bats_helper/helper.bats <<'EOF'
+ 1267  2026-12-13 09:28:43  refute_found() {
+ 1268  2026-12-13 09:28:43      local rc=0
+ 1269  2026-12-13 09:28:43      grep -q "$@" || rc=$?
+ 1270  2026-12-13 09:28:43      case "$rc" in
+ 1271  2026-12-13 09:28:43          0) printf 'unexpected match: grep %s\n' "$*" >&2; return 1 ;;
+ 1272  2026-12-13 09:28:43          1) return 0 ;;
+ 1273  2026-12-13 09:28:43          *) printf 'grep failed (status %s): grep %s\n' "$rc" "$*" >&2; return 1 ;;
+ 1274  2026-12-13 09:28:43      esac
+ 1275  2026-12-13 09:28:43  }
+ 1276  2026-12-13 09:28:43  setup() { F="$(mktemp)"; printf 'alice\nbob\n' > "$F"; }
+ 1277  2026-12-13 09:28:43  teardown() { rm -f -- "$F"; }
+ 1278  2026-12-13 09:28:43  @test "returns 1 when the line is present" {
+ 1279  2026-12-13 09:28:43      run refute_found -Fx bob "$F"
+ 1280  2026-12-13 09:28:43      [ "$status" -eq 1 ]
+ 1281  2026-12-13 09:28:43  }
+ 1282  2026-12-13 09:28:43  @test "returns 0 when the line is absent" {
+ 1283  2026-12-13 09:28:43      run refute_found -Fx carol "$F"
+ 1284  2026-12-13 09:28:43      [ "$status" -eq 0 ]
+ 1285  2026-12-13 09:28:43  }
+ 1286  2026-12-13 09:28:43  @test "returns 1 when grep itself fails" {
+ 1287  2026-12-13 09:28:43      run refute_found -Fx bob /nonexistent/file
+ 1288  2026-12-13 09:28:43      [ "$status" -eq 1 ]
+ 1289  2026-12-13 09:28:43  }
+ 1290  2026-12-13 09:28:43  @test "EXPECTED TO FAIL: helper in the middle of a body" {
+ 1291  2026-12-13 09:28:43      refute_found -Fx bob "$F"
+ 1292  2026-12-13 09:28:43      echo "this line should never run"
+ 1293  2026-12-13 09:28:43  }
+ 1294  2026-12-13 09:28:43  EOF
+ 1295  2026-12-13 09:28:43  bats /tmp/bats_helper/helper.bats
+ 1296  2026-12-13 09:28:43  rm /tmp/bats_helper/helper.bats
+ 1297  2026-12-13 09:28:43  rmdir /tmp/bats_helper
+ 1298  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/01-basic-audit/enhanced
+ 1299  2026-12-13 09:28:43  sed -n '1,14p' tests/system_audit_enhanced.bats
+ 1300  2026-12-13 09:28:43  sed -n '50,62p' tests/system_audit_enhanced.bats
+ 1301  2026-12-13 09:28:43  cat tests/fixtures/passwd
+ 1302  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/01-basic-audit/enhanced
+ 1303  2026-12-13 09:28:43  cp tests/system_audit_enhanced.bats tests/zz_mutation_original_tmp.bats
+ 1304  2026-12-13 09:28:43  sed -i 's/! grep -Fxq "bob"/! grep -Fxq "alice"/; s/! grep -Fxq "service"/! grep -Fxq "root"/' tests/zz_mutation_original_tmp.bats
+ 1305  2026-12-13 09:28:43  sed -i "s/! grep -Fq 'dana:'/! grep -Fq 'alice:'/" tests/zz_mutation_original_tmp.bats
+ 1306  2026-12-13 09:28:43  diff tests/system_audit_enhanced.bats tests/zz_mutation_original_tmp.bats
+ 1307  2026-12-13 09:28:43  bats tests/zz_mutation_original_tmp.bats
+ 1308  2026-12-13 09:28:43  rm tests/zz_mutation_original_tmp.bats
+ 1309  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/01-basic-audit/enhanced
+ 1310  2026-12-13 09:28:43  cat > tests/test_helper.bash <<'EOF'
+ 1311  2026-12-13 09:28:43  # shellcheck shell=bash
+ 1312  2026-12-13 09:28:43  # Shared helpers for the Bats suite.
+ 1313  2026-12-13 09:28:43  # refute_found GREP_ARGS...
+ 1314  2026-12-13 09:28:43  # Passes only when grep finds no match (exit status 1).
+ 1315  2026-12-13 09:28:43  # Fails when grep matches (status 0) or fails itself (status > 1, e.g. a
+ 1316  2026-12-13 09:28:43  # missing file).
+ 1317  2026-12-13 09:28:43  #
+ 1318  2026-12-13 09:28:43  # This is a function with explicit return codes because a negated command
+ 1319  2026-12-13 09:28:43  # ("! cmd") in the middle of a test body does not fail the test under
+ 1320  2026-12-13 09:28:43  # Bats 1.2.1 (verified experimentally).
+ 1321  2026-12-13 09:28:43  refute_found() {
+ 1322  2026-12-13 09:28:43      local rc=0
+ 1323  2026-12-13 09:28:43      grep -q "$@" || rc=$?
+ 1324  2026-12-13 09:28:43      case "$rc" in
+ 1325  2026-12-13 09:28:43          0) printf 'unexpected match: grep %s\n' "$*" >&2; return 1 ;;
+ 1326  2026-12-13 09:28:43          1) return 0 ;;
+ 1327  2026-12-13 09:28:43          *) printf 'grep failed (status %s): grep %s\n' "$rc" "$*" >&2; return 1 ;;
+ 1328  2026-12-13 09:28:43      esac
+ 1329  2026-12-13 09:28:43  }
+ 1330  2026-12-13 09:28:43  EOF
+ 1331  2026-12-13 09:28:43  shellcheck tests/test_helper.bash; echo "shellcheck rc=$?"
+ 1332  2026-12-13 09:28:43  cp tests/system_audit_enhanced.bats tests/zz_patched_tmp.bats
+ 1333  2026-12-13 09:28:43  sed -i -E '118,120s/^    ! grep -Fxq /    refute_found -Fx /; 171s/^    ! grep -Fxq /    refute_found -Fx /; 138s/^    ! grep -Fq /    refute_found -F /; 186s/^    ! grep -Fq /    refute_found -F /' tests/zz_patched_tmp.bats
+ 1334  2026-12-13 09:28:43  sed -i '208s/^    ! awk /    run awk /' tests/zz_patched_tmp.bats
+ 1335  2026-12-13 09:28:43  sed -i '210a\    [ "$status" -eq 1 ]' tests/zz_patched_tmp.bats
+ 1336  2026-12-13 09:28:43  sed -i '/^setup() {/a\    load test_helper' tests/zz_patched_tmp.bats
+ 1337  2026-12-13 09:28:43  diff tests/system_audit_enhanced.bats tests/zz_patched_tmp.bats
+ 1338  2026-12-13 09:28:43  bats tests/zz_patched_tmp.bats
+ 1339  2026-12-13 09:28:43  cp tests/zz_patched_tmp.bats tests/zz_mutation_patched_tmp.bats
+ 1340  2026-12-13 09:28:43  sed -i 's/refute_found -Fx "bob"/refute_found -Fx "alice"/; s/refute_found -Fx "service"/refute_found -Fx "root"/' tests/zz_mutation_patched_tmp.bats
+ 1341  2026-12-13 09:28:43  sed -i "s/refute_found -F 'dana:'/refute_found -F 'alice:'/" tests/zz_mutation_patched_tmp.bats
+ 1342  2026-12-13 09:28:43  diff tests/zz_patched_tmp.bats tests/zz_mutation_patched_tmp.bats
+ 1343  2026-12-13 09:28:43  bats tests/zz_mutation_patched_tmp.bats
+ 1344  2026-12-13 09:28:43  rm tests/zz_mutation_patched_tmp.bats
+ 1345  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1346  2026-12-13 09:28:43  git status -sb
+ 1347  2026-12-13 09:28:43  bash -c '! grep -q x /nonexistent/file 2>/dev/null; echo "rc=$?"'
+ 1348  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/01-basic-audit/enhanced
+ 1349  2026-12-13 09:28:43  mv -f tests/zz_patched_tmp.bats tests/system_audit_enhanced.bats
+ 1350  2026-12-13 09:28:43  ls tests
+ 1351  2026-12-13 09:28:43  bats tests/system_audit_enhanced.bats
+ 1352  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1353  2026-12-13 09:28:43  git status -sb
+ 1354  2026-12-13 09:28:43  git diff --stat
+ 1355  2026-12-13 09:28:43  git diff --summary
+ 1356  2026-12-13 09:28:43  git log origin/main..HEAD --oneline
+ 1357  2026-12-13 09:28:43  git add projects/01-basic-audit/enhanced/tests/test_helper.bash projects/01-basic-audit/enhanced/tests/system_audit_enhanced.bats
+ 1358  2026-12-13 09:28:43  git status -sb
+ 1359  2026-12-13 09:28:43  git commit -m "Fix ineffective negated assertions in Bats tests; add refute_found helper"
+ 1360  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1361  2026-12-13 09:28:43  if grep -q 'پیوست: آزمایش دستورهای نفی' research/09-bash-testing-and-bats.md; then   echo "ALREADY PRESENT - stop and tell me"; else
+ 1362  2026-12-13 09:28:43  cat >> research/09-bash-testing-and-bats.md <<'EOF'
+ 1363  2026-12-13 09:28:43  ## پیوست: دستورهای نفی‌شده در Bats 1.2.1 (آزمایش و رفع)
+ 1364  2026-12-13 09:28:43  ### مشاهده‌ی ۱: رفتار `!` در Bats 1.2.1
+ 1365  2026-12-13 09:28:43  یک فایل آزمایشی مستقل در `/tmp` دو تست داشت: در یکی `! true` وسط بدنه بود و در دیگری آخرین دستور:
+ 1366  2026-12-13 09:28:43  | تست | نتیجه |
+ 1367  2026-12-13 09:28:43  |:---:|:---:|
+ 1368  2026-12-13 09:28:43  | `! true` وسط بدنه | موفق (منطقاً باید شکست می‌خورد) |
+ 1369  2026-12-13 09:28:43  | `! true` آخرین دستور | شکست |
+ 1370  2026-12-13 09:28:43  در Bats 1.2.1، دستور نفی‌شده فقط وقتی تست را رد می‌کند که آخرین دستور بدنه باشد.
+ 1371  2026-12-13 09:28:43  ### مشاهده‌ی ۲: تأییدهای بی‌اثر در مجموعه‌ی واقعی
+ 1372  2026-12-13 09:28:43  از هفت دستور نفی‌شده‌ی مجموعه، سه مورد (خطوط ۱۱۸، ۱۱۹ و ۱۳۸) آخرین دستور بدنه نبودند. در آزمون موتاسیون، آن سه با مقداری که قطعاً در فایل هست جایگزین شدند و مجموعه همچنان `20 tests, 0 failures` داد؛ پس این سه تأیید عملاً هیچ‌گاه شکست نمی‌خوردند. چهار مورد دیگر (خطوط ۱۲۰، ۱۷۱، ۱۸۶ و ۲۰۸) آخرین دستور بدنه بودند و مؤثر.
+ 1373  2026-12-13 09:28:43  ### رفع
+ 1374  2026-12-13 09:28:43  تابع `refute_found` در `tests/test_helper.bash` تعریف شد:
+ 1375  2026-12-13 09:28:43  - کد ۰ (یافت شد) ← شکست با پیام `unexpected match`
+ 1376  2026-12-13 09:28:43  - کد ۱ (یافت نشد) ← موفقیت
+ 1377  2026-12-13 09:28:43  - کد بزرگ‌تر از ۱ (خطای خود `grep`) ← شکست
+ 1378  2026-12-13 09:28:43  تابع با چهار تست مستقل در `/tmp` آزموده شد، از جمله استفاده‌ی وسط بدنه که باید شکست بخورد و شکست خورد. بعد از جایگزینی تأییدها، همان موتاسیون روی نسخه‌ی وصله‌شده دو شکست داد (تست‌های فیلتر کاربران و پیش‌نمایش شل). مجموعه‌ی وصله‌شده `20 tests, 0 failures` داد.
+ 1379  2026-12-13 09:28:43  آزمون موتاسیون روی خطوط جدید گروه، conf و لاگ‌ها اجرا نشد؛ این سه پیش از وصله هم مؤثر بودند.
+ 1380  2026-12-13 09:28:43  ادعای اینکه `!` خطای خود `grep` (کد ۲) را هم موفقیت حساب می‌کند از قاعده‌ی `!` استنباط شده و جداگانه آزموده نشده است.
+ 1381  2026-12-13 09:28:43  ### ادعاهای نسخه‌ی تأییدشده با CHANGELOG
+ 1382  2026-12-13 09:28:43  | ادعا | وضعیت |
+ 1383  2026-12-13 09:28:43  |:---:|:---:|
+ 1384  2026-12-13 09:28:43  | `bats_require_minimum_version` از 1.7.0 | تأیید شد |
+ 1385  2026-12-13 09:28:43  | برچسب‌گذاری تست از 1.8.0 | تأیید شد |
+ 1386  2026-12-13 09:28:43  | `run --separate-stderr` از 1.5.0 | تأیید شد |
+ 1387  2026-12-13 09:28:43  | `BATS_TEST_TMPDIR` از 1.4.0 | تأیید شد (در 1.2.1 نیست؛ تست‌ها از `mktemp -d` استفاده می‌کنند) |
+ 1388  2026-12-13 09:28:43  | `--errexit` برای `run` از 1.14.0 | تأییدنشده |
+ 1389  2026-12-13 09:28:43  | تاریخ انتشار 1.2.1 و نسخه‌ی پایدار 1.14.0 | تأییدنشده |
+ 1390  2026-12-13 09:28:43  اجرای `bats tests/system_audit_enhanced.bats` در بازبینی `20 tests, 0 failures` داد.
+ 1391  2026-12-13 09:28:43  EOF
+ 1392  2026-12-13 09:28:43   git add research/09-bash-testing-and-bats.md; git status -sb; fi
+ 1393  2026-12-13 09:28:43  git commit -m "Research 09: document negated-assertion experiment, fix and version claims"
+ 1394  2026-12-13 09:28:43  git push
+ 1395  2026-12-13 09:28:43  git log --oneline | head -n 5
+ 1396  2026-12-13 09:28:43  ip route | head -n 3
+ 1397  2026-12-13 09:28:43  ping -c 2 -W 2 1.1.1.1
+ 1398  2026-12-13 09:28:43  getent hosts github.com
+ 1399  2026-12-13 09:28:43  cat /etc/resolv.conf
+ 1400  2026-12-13 09:28:43  cat > /tmp/09_update.md <<'EOF'
+ 1401  2026-12-13 09:28:43  ### به‌روزرسانی پس از رفع (نتایج نهایی)
+ 1402  2026-12-13 09:28:43  شماره‌ی خطوط بالا مربوط به فایل پیش از وصله است.
+ 1403  2026-12-13 09:28:43  | بررسی | نتیجه |
+ 1404  2026-12-13 09:28:43  |:---:|:---:|
+ 1405  2026-12-13 09:28:43  | `! grep -q x /nonexistent/file` | `rc=0`: `!` خطای خود `grep` (کد ۲) را هم موفقیت حساب می‌کند (آزمایش شد) |
+ 1406  2026-12-13 09:28:43  | موتاسیون روی تست‌های اصلی (سه تأیید بی‌اثر با مقدار موجود جایگزین شد) | `20 tests, 0 failures` |
+ 1407  2026-12-13 09:28:43  | تابع `refute_found` (چهار تست مستقل در `/tmp`) | سه تست مورد انتظار موفق، تست «وسط بدنه» شکست خورد |
+ 1408  2026-12-13 09:28:43  | موتاسیون روی تست‌های وصله‌شده | `20 tests, 2 failures` (فیلتر کاربران و پیش‌نمایش شل) |
+ 1409  2026-12-13 09:28:43  | مجموعه‌ی وصله‌شده | `20 tests, 0 failures` |
+ 1410  2026-12-13 09:28:43  وصله در commit `17573f6` ثبت شد: تابع `refute_found` در `tests/test_helper.bash` و جایگزینی هفت دستور نفی‌شده.
+ 1411  2026-12-13 09:28:43  ### دامنه‌ی راستی‌آزمایی این سند
+ 1412  2026-12-13 09:28:43  در این بازبینی فقط موارد جدول بالا، رفتار `!` در Bats 1.2.1 و ادعاهای نسخه‌ی علامت‌گذاری‌شده با CHANGELOG آزموده یا با منبع تطبیق داده شدند. بقیه‌ی گزاره‌های رفتاری سند (ترتیب `setup`/`teardown`، رفتار `run` و `$output`، رفتار descriptor شماره‌ی ۳) تک‌به‌تک آزموده یا با منبع تطبیق داده نشده‌اند.
+ 1413  2026-12-13 09:28:43  EOF
+ 1414  2026-12-13 09:28:43  wc -l /tmp/09_update.md
+ 1415  2026-12-13 09:28:43  grep -c 'به‌روزرسانی پس از رفع' research/09-bash-testing-and-bats.md
+ 1416  2026-12-13 09:28:43  cat /tmp/09_update.md >> research/09-bash-testing-and-bats.md
+ 1417  2026-12-13 09:28:43  rm /tmp/09_update.md
+ 1418  2026-12-13 09:28:43  git add research/09-bash-testing-and-bats.md
+ 1419  2026-12-13 09:28:43  git status -sb
+ 1420  2026-12-13 09:28:43  git commit -m "Research 09: record negated-assertion fix results and verification scope"
+ 1421  2026-12-13 09:28:43  git log --oneline | head -n 4
+ 1422  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1423  2026-12-13 09:28:43  grep -nE 'Phase|In progress|Completed|Bats|20 |Draft' README.md | head -n 40
+ 1424  2026-12-13 09:28:43  grep -nE 'Draft|هشت|نه|۹|09' research/README.md | head -n 20
+ 1425  2026-12-13 09:28:43  git tag
+ 1426  2026-12-13 09:28:43  git log --oneline --decorate | head -n 6
+ 1427  2026-12-13 09:28:43  git push 
+ 1428  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1429  2026-12-13 09:28:43  git status -sb
+ 1430  2026-12-13 09:28:43  git log --oneline | head -n 5
+ 1431  2026-12-13 09:28:43  git tag
+ 1432  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1433  2026-12-13 09:28:43  command -v python3
+ 1434  2026-12-13 09:28:43  replace_once() {   local n;   n=$(grep -cF -- "$2" "$1");   if [ "$n" -ne 1 ]; then echo "SKIP (matching lines=$n): $2" >&2; return 1; fi
+ 1435  2026-12-13 09:28:43    python3 - "$1" "$2" "$3" <<'PY'import sys
+ 1436  2026-12-13 09:28:43  p, old, new = sys.argv[1:4]
+ 1437  2026-12-13 09:28:43  s = open(p, encoding="utf-8").read()
+ 1438  2026-12-13 09:28:43  assert s.count(old) == 1, "not exactly one occurrence"
+ 1439  2026-12-13 09:28:43  open(p, "w", encoding="utf-8").write(s.replace(old, new))
+ 1440  2026-12-13 09:28:43  PY
+ 1441  2026-12-13 09:28:43   }
+ 1442  2026-12-13 09:28:43  replace_once README.md 'Eight research drafts and a reference index exist. Source verification and document consolidation remain.' 'Eight research drafts (01–08), a ninth note on Bats testing, and a reference index exist. The drafts were reviewed against recorded VM experiments; documentation versions and several source checks remain open (see `research/references.md`).'
+ 1443  2026-12-13 09:28:43  replace_once README.md 'The owner has reported successful `bash -n`, ShellCheck, all 20 Bats tests, and a functional run on the Ubuntu VM.' 'Static analysis (`bash -n`, ShellCheck), all 20 Bats tests, and a functional run were executed on the Ubuntu VM and their output was reviewed. The suite was strengthened after a review found that a negated command in the middle of a test body does not fail a test under Bats 1.2.1; see `research/09-bash-testing-and-bats.md`.'
+ 1444  2026-12-13 09:28:43  replace_once README.md 'eight Persian-language technical notes' 'nine Persian-language technical notes'
+ 1445  2026-12-13 09:28:43  replace_once README.md 'Bash engineering, and performance engineering.' 'Bash engineering, performance engineering, and Bash testing with Bats.'
+ 1446  2026-12-13 09:28:43  replace_once README.md 'The immediate next work is to consolidate and source-check the eight research drafts. After that, the project will begin formal, reproducible benchmark experiments.' 'The immediate next work is to calibrate the measurement method on synthetic data and run a pilot benchmark with output-equivalence checks. Formal benchmark conclusions will follow only after that.'
+ 1447  2026-12-13 09:28:43  git diff --stat
+ 1448  2026-12-13 09:28:43  git diff
+ 1449  2026-12-13 09:28:43  git add README.md
+ 1450  2026-12-13 09:28:43  git commit -m "Update README status: research review, Bats suite hardening, next steps"
+ 1451  2026-12-13 09:28:43  git push
+ 1452  2026-12-13 09:28:43  ls
+ 1453  2026-12-13 09:28:43  cd projects/
+ 1454  2026-12-13 09:28:43  ls
+ 1455  2026-12-13 09:28:43  cd 02-professional-audit/
+ 1456  2026-12-13 09:28:43  ls
+ 1457  2026-12-13 09:28:43  cd ..
+ 1458  2026-12-13 09:28:43  cd 03-benchmark-lab/
+ 1459  2026-12-13 09:28:43  ls
+ 1460  2026-12-13 09:28:43  cd ..
+ 1461  2026-12-13 09:28:43  ls
+ 1462  2026-12-13 09:28:43  cd ~/linux-system-audit-lab
+ 1463  2026-12-13 09:28:43  cat projects/03-benchmark-lab/README.md
+ 1464  2026-12-13 09:28:43  cat .gitignore
+ 1465  2026-12-13 09:28:43  ls -la projects/03-benchmark-lab projects/03-benchmark-lab/scripts projects/03-benchmark-lab/datasets
+ 1466  2026-12-13 09:28:43  cd ~/linux-system-audit-lab/projects/03-benchmark-lab
+ 1467  2026-12-13 09:28:43  cat > scripts/generate_dataset.sh <<'EOF'
+ 1468  2026-12-13 09:28:43  #!/usr/bin/env bash
+ 1469  2026-12-13 09:28:43  # generate_dataset.sh - Deterministic synthetic passwd-style datasets.
+ 1470  2026-12-13 09:28:43  #
+ 1471  2026-12-13 09:28:43  # Usage: generate_dataset.sh [-o OUTPUT_DIR] [-s SEED] [SIZE...]
+ 1472  2026-12-13 09:28:43  #
+ 1473  2026-12-13 09:28:43  # Writes passwd_<SIZE>.txt files (colon-separated, 7 fields per line) and a
+ 1474  2026-12-13 09:28:43  # SHA256SUMS file into OUTPUT_DIR (default: ../datasets relative to this
+ 1475  2026-12-13 09:28:43  # script). The same SEED and SIZE always produce byte-identical output.
+ 1476  2026-12-13 09:28:43  # The first four lines are fixed edge cases for later equivalence checks.
+ 1477  2026-12-13 09:28:43  set -u
+ 1478  2026-12-13 09:28:43  readonly DEFAULT_SIZES=(1000 100000 1000000)
+ 1479  2026-12-13 09:28:43  readonly MIN_SIZE=10
+ 1480  2026-12-13 09:28:43  readonly MAX_SIZE=10000000
+ 1481  2026-12-13 09:28:43  readonly DEFAULT_SEED=20260101
+ 1482  2026-12-13 09:28:43  script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" || exit 1
+ 1483  2026-12-13 09:28:43  out_dir="$script_dir/../datasets"
+ 1484  2026-12-13 09:28:43  seed="$DEFAULT_SEED"
+ 1485  2026-12-13 09:28:43  tmp_file=""
+ 1486  2026-12-13 09:28:43  cleanup() {
+ 1487  2026-12-13 09:28:43      if [[ -n "$tmp_file" && -f "$tmp_file" ]]; then
+ 1488  2026-12-13 09:28:43          rm -f -- "$tmp_file"
+ 1489  2026-12-13 09:28:43      fi
+ 1490  2026-12-13 09:28:43  }
+ 1491  2026-12-13 09:28:43  trap cleanup EXIT
+ 1492  2026-12-13 09:28:43  die() {
+ 1493  2026-12-13 09:28:43      printf 'error: %s\n' "$1" >&2
+ 1494  2026-12-13 09:28:43      exit 2
+ 1495  2026-12-13 09:28:43  }
+ 1496  2026-12-13 09:28:43  usage() {
+ 1497  2026-12-13 09:28:43      printf 'Usage: %s [-o OUTPUT_DIR] [-s SEED] [SIZE...]\n' "$(basename -- "$0")"
+ 1498  2026-12-13 09:28:43      printf 'Default sizes: %s\n' "${DEFAULT_SIZES[*]}"
+ 1499  2026-12-13 09:28:43  }
+ 1500  2026-12-13 09:28:43  read -r -d '' AWK_PROGRAM <<'AWK' || true
+ 1501  2026-12-13 09:28:43  BEGIN {
+ 1502  2026-12-13 09:28:43      x = seed
+ 1503  2026-12-13 09:28:43      print "root:x:0:0:root:/root:/bin/bash"
+ 1504  2026-12-13 09:28:43      print "bash:x:1:1:bash:/nonexistent:/usr/sbin/nologin"
+ 1505  2026-12-13 09:28:43      print "bashful:x:2:2:bashful:/nonexistent:/bin/bashful"
+ 1506  2026-12-13 09:28:43      print "tricky:x:3:3:tricky:/srv/bin/bash-home:/usr/sbin/nologin"
+ 1507  2026-12-13 09:28:43      for (i = 5; i <= n; i++) {
+ 1508  2026-12-13 09:28:43          x = (x * 16807) % 2147483647
+ 1509  2026-12-13 09:28:43          r = x % 100
+ 1510  2026-12-13 09:28:43          if (r < 30)      sh = "/bin/bash"
+ 1511  2026-12-13 09:28:43          else if (r < 65) sh = "/usr/sbin/nologin"
+ 1512  2026-12-13 09:28:43          else if (r < 75) sh = "/bin/false"
+ 1513  2026-12-13 09:28:43          else if (r < 85) sh = "/bin/sh"
+ 1514  2026-12-13 09:28:43          else if (r < 90) sh = "/usr/bin/zsh"
+ 1515  2026-12-13 09:28:43          else if (r < 95) sh = "/usr/bin/bash"
+ 1516  2026-12-13 09:28:43          else             sh = ""
+ 1517  2026-12-13 09:28:43          name = sprintf("user%07d", i)
+ 1518  2026-12-13 09:28:43          if (i % 97 == 0) gecos = "Full & Name,,,"
+ 1519  2026-12-13 09:28:43          else             gecos = "User " i
+ 1520  2026-12-13 09:28:43          printf "%s:x:%d:%d:%s:/home/%s:%s\n", name, 1000 + i, 1000 + i, gecos, name, sh
+ 1521  2026-12-13 09:28:43      }
+ 1522  2026-12-13 09:28:43  }
+ 1523  2026-12-13 09:28:43  AWK
+ 1524  2026-12-13 09:28:43  generate_one() {
+ 1525  2026-12-13 09:28:43      local size="$1" final
+ 1526  2026-12-13 09:28:43      final="$out_dir/passwd_${size}.txt"
+ 1527  2026-12-13 09:28:43      tmp_file="$(mktemp "$out_dir/.passwd_${size}.XXXXXX")" || return 1
+ 1528  2026-12-13 09:28:43      if ! awk -v n="$size" -v seed="$seed" "$AWK_PROGRAM" > "$tmp_file"; then
+ 1529  2026-12-13 09:28:43          printf 'error: awk failed for size %s\n' "$size" >&2
+ 1530  2026-12-13 09:28:43          return 1
+ 1531  2026-12-13 09:28:43      fi
+ 1532  2026-12-13 09:28:43      chmod 644 -- "$tmp_file" || return 1
+ 1533  2026-12-13 09:28:43      mv -f -- "$tmp_file" "$final" || return 1
+ 1534  2026-12-13 09:28:43      tmp_file=""
+ 1535  2026-12-13 09:28:43      printf 'generated %s (%s lines)\n' "$final" "$size"
+ 1536  2026-12-13 09:28:43  }
+ 1537  2026-12-13 09:28:43  while getopts ':o:s:h' opt; do
+ 1538  2026-12-13 09:28:43      case "$opt" in
+ 1539  2026-12-13 09:28:43          o) out_dir="$OPTARG" ;;
+ 1540  2026-12-13 09:28:43          s) seed="$OPTARG" ;;
+ 1541  2026-12-13 09:28:43          h) usage; exit 0 ;;
+ 1542  2026-12-13 09:28:43          :) die "option -$OPTARG requires an argument" ;;
+ 1543  2026-12-13 09:28:43          *) die "unknown option -$OPTARG" ;;
+ 1544  2026-12-13 09:28:43      esac
+ 1545  2026-12-13 09:28:43  done
+ 1546  2026-12-13 09:28:43  shift $((OPTIND - 1))
+ 1547  2026-12-13 09:28:43  if (($# > 0)); then
+ 1548  2026-12-13 09:28:43      sizes=("$@")
+ 1549  2026-12-13 09:28:43  else
+ 1550  2026-12-13 09:28:43      sizes=("${DEFAULT_SIZES[@]}")
+ 1551  2026-12-13 09:28:43  fi
+ 1552  2026-12-13 09:28:43  [[ "$seed" =~ ^[0-9]+$ ]] || die "SEED must be a positive integer"
+ 1553  2026-12-13 09:28:43  seed=$((10#$seed))
+ 1554  2026-12-13 09:28:43  ((seed >= 1 && seed <= 2147483646)) || die "SEED must be between 1 and 2147483646"
+ 1555  2026-12-13 09:28:43  for i in "${!sizes[@]}"; do
+ 1556  2026-12-13 09:28:43      [[ "${sizes[i]}" =~ ^[0-9]+$ ]] || die "invalid SIZE: ${sizes[i]}"
+ 1557  2026-12-13 09:28:43      sizes[i]=$((10#${sizes[i]}))
+ 1558  2026-12-13 09:28:43      ((sizes[i] >= MIN_SIZE && sizes[i] <= MAX_SIZE)) \
+ 1559  2026-12-13 09:28:43          || die "SIZE must be between $MIN_SIZE and $MAX_SIZE: ${sizes[i]}"
+ 1560  2026-12-13 09:28:43  done
+ 1561  2026-12-13 09:28:43  [[ -n "$out_dir" && "$out_dir" != "/" ]] || die "invalid output directory"
+ 1562  2026-12-13 09:28:43  mkdir -p -- "$out_dir" || exit 1
+ 1563  2026-12-13 09:28:43  out_dir="$(cd -- "$out_dir" && pwd -P)" || exit 1
+ 1564  2026-12-13 09:28:43  for size in "${sizes[@]}"; do
+ 1565  2026-12-13 09:28:43      generate_one "$size" || exit 1
+ 1566  2026-12-13 09:28:43  done
+ 1567  2026-12-13 09:28:43  if ! (cd "$out_dir" && sha256sum -- passwd_*.txt > SHA256SUMS); then
+ 1568  2026-12-13 09:28:43      printf 'error: could not write SHA256SUMS\n' >&2
+ 1569  2026-12-13 09:28:43      exit 1
+ 1570  2026-12-13 09:28:43  fi
+ 1571  2026-12-13 09:28:43  printf 'checksums written to %s/SHA256SUMS\n' "$out_dir"
+ 1572  2026-12-13 09:28:43  EOF
+ 1573  2026-12-13 09:28:43  chmod +x scripts/generate_dataset.sh
+ 1574  2026-12-13 09:28:43  wc -l scripts/generate_dataset.sh
+ 1575  2026-12-13 09:28:43  bash -n scripts/generate_dataset.sh && echo SYNTAX_OK
+ 1576  2026-12-13 09:28:43  shellcheck scripts/generate_dataset.sh; echo "shellcheck rc=$?"
+ 1577  2026-12-13 09:28:43  scripts/generate_dataset.sh -o /tmp/ds_a 1000 100000
+ 1578  2026-12-13 09:28:43  scripts/generate_dataset.sh -o /tmp/ds_b 1000 100000
+ 1579  2026-12-13 09:28:43  cmp /tmp/ds_a/passwd_1000.txt /tmp/ds_b/passwd_1000.txt && echo SAME_1000
+ 1580  2026-12-13 09:28:43  cmp /tmp/ds_a/passwd_100000.txt /tmp/ds_b/passwd_100000.txt && echo SAME_100000
+ 1581  2026-12-13 09:28:43  cat /tmp/ds_a/SHA256SUMS
+ 1582  2026-12-13 09:28:43  wc -l /tmp/ds_a/passwd_*.txt
+ 1583  2026-12-13 09:28:43  head -n 6 /tmp/ds_a/passwd_1000.txt
+ 1584  2026-12-13 09:28:43  awk -F: '{print NF}' /tmp/ds_a/passwd_100000.txt | sort | uniq -c
+ 1585  2026-12-13 09:28:43  cut -d: -f1 /tmp/ds_a/passwd_100000.txt | sort | uniq -d | wc -l
+ 1586  2026-12-13 09:28:43  awk -F: '{print $7}' /tmp/ds_a/passwd_100000.txt | sort | uniq -c | sort -rn
+ 1587  2026-12-13 09:28:43  scripts/generate_dataset.sh -o /tmp/ds_a 5; echo "small-size rc=$?"
+ 1588  2026-12-13 09:28:43  scripts/generate_dataset.sh -o / 100; echo "root-dir rc=$?"
+ 1589  2026-12-13 09:28:43  ls -a /tmp/ds_a
+ 1590  2026-12-13 09:28:43  rm -r /tmp/ds_a /tmp/ds_b
+ 1591  2026-12-13 09:28:43  ip -br addr
+ 1592  2026-12-13 09:28:43  lsb_release -a
+ 1593  2026-12-13 09:28:43  clear
+ 1594  2026-12-13 09:28:43  echo 'export PROMPT_COMMAND="history -a"' >> ~/.bashrc 
+ 1595  2026-12-13 09:28:43  export PROMPT_COMMAND="history -a"
+ 1596  2026-12-13 08:39:39  export HISTTIMEFORMAT="%F %T  "
+ 1597  2026-12-13 08:40:27  sudo apt update 
+ 1598  2026-12-13 08:42:10  sudo apt upgrade 
+ 1599  2026-12-13 08:43:59  sudo apt install -y tcpdump traceroute mtr-tiny dnsutils netcat-openbsd telnet iperf3 tshark ufw nginx net-tools git curl
+ 1600  2026-12-13 08:44:51  sudo usermod -aG wireshark $USER
+ 1601  2026-12-13 09:28:43  sudo apt install -y wirshark
+ 1602  2026-12-13 09:28:43  sudo apt install -y wireshark
+ 1603  2026-12-13 09:28:43  dpkg -l | grep -E "tcpdump|traceroute|mtr|dnsutils|netcat|telnet|iperf3|tshark|ufw|nginx|net-tools" > ~/installed_packages.txt
+ 1604  2026-12-13 09:28:43  LNAME="SHAMSI"
+ 1605  2026-12-13 09:28:43  mkdir -p ~/${LNAME}_network_01/{scenario_1,scenario_2,scenario_3,scenario_4,scenario_5}
+ 1606  2026-12-13 09:28:43  cd ~/SHAMSI_network_01/
+ 1607  2026-12-13 09:28:43  git init
+ 1608  2026-12-13 09:28:43  git config user.name "mahanshamsi2000"
+ 1609  2026-12-13 09:28:43  git config user.email "mahanshamsi777@gmail.com"
+ 1610  2026-12-13 09:28:43  tree -L 2 2>/dev/null || ls -R
+ 1611  2026-12-13 09:28:43  git branch -m main
+ 1612  2026-12-13 09:28:43  git config --global init.defaultBranch main
+ 1613  2026-12-13 09:28:43  cat > .gitignore << 'EOF'
+ 1614  2026-12-13 09:28:43  # فایل‌های موقت و ویرایشگر
+ 1615  2026-12-13 09:28:43  *.swp
+ 1616  2026-12-13 09:28:43  *~
+ 1617  2026-12-13 09:28:43  .DS_Store
+ 1618  2026-12-13 09:28:43  EOF
+ 1619  2026-12-13 09:28:43  ls
+ 1620  2026-12-13 09:28:43  cd scenario_1
+ 1621  2026-12-13 09:28:43  ls
+ 1622  2026-12-13 09:28:43  vim bashsc01.sh
+ 1623  2026-12-13 09:28:43  ls
+ 1624  2026-12-13 09:28:43  chmod +x bashsc01.sh 
+ 1625  2026-12-13 09:28:43  ./bashsc01.sh 
+ 1626  2026-12-13 09:28:43  ls
+ 1627  2026-12-13 09:28:43  cat network_info.txt 
+ 1628  2026-12-13 09:28:43  vim bashsc02
+ 1629  2026-12-13 09:28:43  chmod +x bashsc02 
+ 1630  2026-12-13 09:28:43  ./bashsc02
+ 1631  2026-12-13 09:28:43  ls
+ 1632  2026-12-13 09:28:43  cat ports_status.txt 
+ 1633  2026-12-13 09:28:43  sudo lsof -nP -iTCP:80 -iTCP:443 -sTCP:LISTEN 2>/dev/null
+ 1634  2026-12-13 09:28:43  ls
+ 1635  2026-12-13 09:28:43  vim bashsc02 bashsc02.sh
+ 1636  2026-12-13 09:28:43  ls
+ 1637  2026-12-13 09:28:43  mv bashsc02 bashsc02.sh
+ 1638  2026-12-13 09:28:43  ls
+ 1639  2026-12-13 09:28:43  ls /etc/netplan/
+ 1640  2026-12-13 09:28:43  sudo cat /etc/netplan/*.yaml
+ 1641  2026-12-13 09:28:43  cat > 01-netcfg.yaml << 'EOF'
+ 1642  2026-12-13 09:28:43  # ============================================================
+ 1643  2026-12-13 09:28:43  # Netplan static IP configuration - Scenario 1.2
+ 1644  2026-12-13 09:28:43  # Interface : ens33 (primary NIC, found via `ip link`)
+ 1645  2026-12-13 09:28:43  # IP        : 192.168.1.100/24
+ 1646  2026-12-13 09:28:43  # Gateway   : 192.168.1.1
+ 1647  2026-12-13 09:28:43  # DNS       : 8.8.8.8, 1.1.1.1
+ 1648  2026-12-13 09:28:43  # NOTE: YAML is indentation-sensitive -> use spaces, never tabs.
+ 1649  2026-12-13 09:28:43  # ============================================================
+ 1650  2026-12-13 09:28:43  network:
+ 1651  2026-12-13 09:28:43    version: 2
+ 1652  2026-12-13 09:28:43    renderer: networkd
+ 1653  2026-12-13 09:28:43    ethernets:
+ 1654  2026-12-13 09:28:43      ens33:
+ 1655  2026-12-13 09:28:43        dhcp4: false
+ 1656  2026-12-13 09:28:43        addresses:
+ 1657  2026-12-13 09:28:43          - 192.168.1.100/24
+ 1658  2026-12-13 09:28:43        routes:
+ 1659  2026-12-13 09:28:43          - to: default
+ 1660  2026-12-13 09:28:43            via: 192.168.1.1
+ 1661  2026-12-13 09:28:43        nameservers:
+ 1662  2026-12-13 09:28:43          addresses:
+ 1663  2026-12-13 09:28:43            - 8.8.8.8
+ 1664  2026-12-13 09:28:43            - 1.1.1.1
+ 1665  2026-12-13 09:28:43  EOF
+ 1666  2026-12-13 09:28:43  ls
+ 1667  2026-12-13 09:28:43  cat 01-netcfg.yaml 
+ 1668  2026-12-13 09:28:43  mkdir -p /tmp/netplan_test/etc/netplan
+ 1669  2026-12-13 09:28:43  cp 01-netcfg.yaml /tmp/netplan_test/etc/netplan/
+ 1670  2026-12-13 09:28:43  sudo chmod 600 /tmp/netplan_test/etc/netplan/01-netcfg.yaml 
+ 1671  2026-12-13 09:28:43  sudo netplan generate --root-dir /tmp/netplan_test && echo "SYNTAX OK"
+ 1672  2026-12-13 09:28:43  {   echo "Netplan validation - $(date '+%F %T')";   echo "Real subnet of this VM : 192.168.75.0/24 (VMware NAT)";   echo "File requires subnet   : 192.168.1.0/24";   echo "Decision: validated with 'netplan generate --root-dir', NOT applied,";   echo "          because applying would cut the VM's internet access.";   sudo netplan generate --root-dir /tmp/netplan_test && echo "Result: SYNTAX OK"; } > netplan_validation.txt 2>&1
+ 1673  2026-12-13 09:28:43  cat netplan_validation.txt 
+ 1674  2026-12-13 09:28:43  ls
+ 1675  2026-12-13 09:28:43  vim bashsc03.sh
+ 1676  2026-12-13 09:28:43  mv bashsc03.sh test_connectivity.sh
+ 1677  2026-12-13 09:28:43  ls
+ 1678  2026-12-13 09:28:43  chmod +x test_connectivity.sh 
+ 1679  2026-12-13 09:28:43  ./test_connectivity.sh 
+ 1680  2026-12-13 09:28:43  cat connectivity_report.txt 
+ 1681  2026-12-13 09:28:43  mkdir -p helpers
+ 1682  2026-12-13 09:28:43  mv bashsc01.sh helpers/gen_network_info.sh
+ 1683  2026-12-13 09:28:43  mv bashsc02.sh helpers/gen_ports_status.sh
+ 1684  2026-12-13 09:28:43  ls - la
+ 1685  2026-12-13 09:28:43  ls -la
+ 1686  2026-12-13 09:28:43  cd helpers/
+ 1687  2026-12-13 09:28:43  ls
+ 1688  2026-12-13 09:28:43  cd..
+ 1689  2026-12-13 09:28:43  ls
+ 1690  2026-12-13 09:28:43  clear
+ 1691  2026-12-13 09:29:07  cd ~/SHAMSI_network_01/scenario_1/
+ 1692  2026-12-13 09:29:23  bash helpers/gen_ports_status.sh 
+ 1693  2026-12-13 09:30:14  cd ~/SHAMSI_network_01/scenario_1
+ 1694  2026-12-13 09:30:14  cat > helpers/gen_ports_status.sh << 'EOF'
+{
+  echo "=============================================="
+  echo " Ports Status Report"
+  echo " Host : $(hostname)"
+  echo " Date : $(date '+%F %T')"
+  echo "=============================================="
+  echo
+  echo "### 1) All TCP ports in LISTEN state (with process)"
+  echo "# -t=TCP  -l=listening  -n=numeric  -p=process (needs sudo)"
+  sudo ss -tlnp
+  echo
+  echo "### 2) All ESTABLISHED connections"
+  echo "# Active TCP connections currently open"
+  ss -tnp state established
+  echo
+  echo "### 3) Processes listening on ports 80 and 443"
+  echo "# --- Port 80 (HTTP) ---"
+  sudo ss -tlnp | grep -E ':80\b' || echo "No process is listening on port 80"
+  echo "# --- Port 443 (HTTPS) ---"
+  sudo ss -tlnp | grep -E ':443\b' || echo "No process is listening on port 443"
+  echo
+  echo "### 4) Same check using lsof (alternative method)"
+  echo "# -nP = no DNS / no port-name lookup, -sTCP:LISTEN = only listening sockets"
+  sudo lsof -nP -iTCP:80 -iTCP:443 -sTCP:LISTEN 2>/dev/null
+} > ports_status.txt 2>&1
+cat ports_status.txt
+EOF
+ 1695  2026-12-13 09:30:14  chmod +x helpers/gen_ports_status.sh
+ 1696  2026-12-13 09:30:49  bash helpers/gen_ports_status.sh
+ 1697  2026-12-13 09:30:56  sed -n '/### 2)/,/### 3)/p' ports_status.txt
+ 1698  2026-12-13 09:32:15  cat ports_status.txt 
+ 1699  2026-12-13 09:32:41  cd ..
+ 1700  2026-12-13 09:32:48  git add -A
+ 1701  2026-12-13 09:32:56  git status 
+ 1702  2026-12-13 09:34:11  git commit -m "fear(scenario-1): add network info, netplan config, connectivity test and port status"
+ 1703  2026-12-13 09:49:12  git commit --amend -m "feat(scenario-1): add network info, netplan config, connectivity test and port status"
+ 1704  2026-12-13 09:49:12  git log --oneline
+ 1705  2026-12-13 09:50:02  ls
+ 1706  2026-12-13 09:50:08  cd scenario_1/helpers/
+ 1707  2026-12-13 09:50:08  ls
+ 1708  2026-12-13 09:50:17  vim gen_ports_status.sh 
+ 1709  2026-12-13 09:50:53  cd ..
+ 1710  2026-12-13 09:50:54  ls
+ 1711  2026-12-13 09:51:40  bash helpers/gen_ports_status.sh 
+ 1712  2026-12-13 09:51:48  sed -n '/### 2)/,/### 3)/p' ports_status.txt
+ 1713  2026-12-13 09:52:20  cd ~/SHAMSI_network_01/scenario_2
+ 1714  2026-12-13 09:52:35  IFACE=ens33
+ 1715  2026-12-13 09:53:52  sudo timeout 30 tcpdump -i $IFACE port 80 -w http_capture.pcap -c 100
+ 1716  2026-12-13 09:55:39  sudo timeout 30 tcpdump -i $IFACE port 53 -w dns_capture.pcap -c 50
+ 1717  2026-12-13 09:56:17  for d in github.com google.com wikipedia.org debian.org kernel.org; do nslookup $d > /dev/null; done
+ 1718  2026-12-13 09:56:40  tcpdump -nn -r http_capture.pcap | head -30
+ 1719  2026-12-13 09:57:01  tcpdump -nn -r dns_capture.pcap | head -30
+ 1720  2026-12-13 09:57:19  ls -lh *.pcap
+ 1721  2026-12-13 09:58:43  sudo chown $USER:$USER *.pcap
+ 1722  2026-12-13 09:59:20  sudo resolvectl flush-caches 
+ 1723  2026-12-13 09:59:29  sudo rm -f dns_capture.pcap 
+ 1724  2026-12-13 10:00:15  sudo timeout 30 tcpdump -i ens33 port 53 -w dns_capture.pcap -c 50
+ 1725  2026-12-13 10:00:51  sudo chown $USER:$USER *.pcap
+ 1726  2026-12-13 10:00:51  tcpdump -nn -r dns_capture.pcap | head -40
+ 1727  2026-12-13 10:01:11  sudo timeout 10 tcpdump -i lo port 80 -w http_local_capture.pcap -c 50
+ 1728  2026-12-13 10:01:25  sudo chown $USER:$USER *.pcap
+ 1729  2026-12-13 10:03:06  cd ~/SHAMSI_network_01/scenario_2
+ 1730  2026-12-13 10:03:06  {   echo "--- http_capture.pcap: packet count ---";   tcpdump -nn -r http_capture.pcap 2>/dev/null | wc -l;   echo "--- dns_capture.pcap: packet count ---";   tcpdump -nn -r dns_capture.pcap 2>/dev/null | wc -l;   echo "--- http_local_capture.pcap: first 12 packets ---";   tcpdump -nn -r http_local_capture.pcap 2>/dev/null | head -12;   echo "--- HTTP requests seen on ens33 (-A) ---";   tcpdump -nn -A -r http_capture.pcap 2>/dev/null | grep -E "^(GET|HTTP/1.1|Host:|Server:)"; } | tee /tmp/stats.txt
+ 1731  2026-12-13 10:03:35  cd ..
+ 1732  2026-12-13 10:03:44  git add -A
+ 1733  2026-12-13 10:04:00  git commit -m "feat(scenario-2): add http, dns and loopback pcap captures"
+ 1734  2026-12-13 10:04:56  cd ~/SHAMSI_network_01
+ 1735  2026-12-13 10:04:56  git rm scenario_1/http_local_capture.pcap
+ 1736  2026-12-13 10:04:56  git commit -m "chore: remove misplaced pcap from scenario_1"
+ 1737  2026-12-13 10:05:14  cd ~/SHAMSI_network_01/scenario_2
+ 1738  2026-12-13 10:05:14  cat > tcpdump_analysis.txt << 'EOF'
+==================================================================
+ tcpdump Traffic Analysis Report - Scenario 2.1
+ Host      : mahan-virtual-machine (Ubuntu 22.04, VMware NAT)
+ Interface : ens33  (192.168.75.138/24)
+ Date      : 2026-12-13
+==================================================================
+sudo timeout 30 tcpdump -i ens33 port 80 -w http_capture.pcap -c 100
+sudo timeout 30 tcpdump -i ens33 port 53 -w dns_capture.pcap -c 50
+sudo timeout 10 tcpdump -i lo port 80 -w http_local_capture.pcap -c 50
+tcpdump -nn -r http_capture.pcap
+tcpdump -nn -A -r http_capture.pcap
+Note on "30 seconds vs -c 100": the exercise mentions both a time limit
+and a packet count. 'timeout 30' enforces the 30-second limit and '-c'
+caps the packet count; the capture stops at whichever is reached first.
+Traffic was generated at the same time with curl (neverssl.com and
+example.com).
+Two complete HTTP conversations were observed on ens33:
+ a) neverssl.com  -> 34.223.124.45:80  (client port 36372)
+    Server header : Apache/2.4.68
+    Response      : HTTP/1.1 200 OK (about 3961 bytes of body data)
+ b) example.com   -> 104.20.23.154:80  (client port 57074)
+    Server header : cloudflare
+    Response      : HTTP/1.1 200 OK (933 bytes)
+Observed TCP lifecycle for each connection:
+Observations:
+    in the capture. This is why HTTPS (port 443) should be used in
+    production.
+    always answers from port 80.
+    itself took only about 1 ms, so the delay was on the application
+    side (server/network path), not in the TCP connection setup.
+    kernel.org (each with an A and an AAAA query), plus one automatic
+    query for connectivity-check.ubuntu.com (Ubuntu's connectivity check)
+    wikipedia.org 1 record, debian.org 4 records, kernel.org 1 record
+    empty, because this NAT network provides no IPv6 connectivity
+    server had to resolve them recursively); the empty AAAA answers
+    came back in about 1 ms
+    the local resolver asked the upstream server to resolve it fully
+Requests to http://localhost never leave the machine, so they appear
+on interface 'lo' (127.0.0.1) and NOT on ens33. The capture shows the
+same TCP pattern (handshake, GET /, 200 OK with 859 bytes = the nginx
+default page, FIN). The 30 packets in the file are 3 curl requests.
+==================================================================
+EOF
+ 1739  2026-12-13 10:05:14  cat tcpdump_analysis.txt | head -20
+ 1740  2026-12-13 10:06:09  cd ~/SHAMSI_network_01/scenario_2
+ 1741  2026-12-13 10:06:09  echo "== TCP connections (SYN without ACK) =="
+ 1742  2026-12-13 10:06:09  tshark -r http_capture.pcap -Y "tcp.flags.syn==1 && tcp.flags.ack==0" 2>/dev/null | wc -l
+ 1743  2026-12-13 10:06:10  echo "== TCP conversations =="
+ 1744  2026-12-13 10:06:10  tshark -r http_capture.pcap -q -z conv,tcp 2>/dev/null
+ 1745  2026-12-13 10:06:10  echo "== DNS queries =="
+ 1746  2026-12-13 10:06:10  tshark -r dns_capture.pcap -Y "dns.flags.response==0" -T fields -e dns.qry.name -e dns.qry.type 2>/dev/null
+ 1747  2026-12-13 10:06:10  echo "== Retransmissions =="
+ 1748  2026-12-13 10:06:10  tshark -r http_capture.pcap -Y "tcp.analysis.retransmission" 2>/dev/null | wc -l
+ 1749  2026-12-13 10:06:11  echo "== RTT (tcp.analysis.ack_rtt) =="
+ 1750  2026-12-13 10:06:11  tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt" -T fields -e tcp.analysis.ack_rtt 2>/dev/null
+ 1751  2026-12-13 10:06:42  cd ..
+ 1752  2026-12-13 10:06:56  ls scenario_*/*.pcap
+ 1753  2026-12-13 10:07:08  git log --oneline 
+ 1754  2026-12-13 10:07:54  tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt" -T fields -e tcp.analysis.ack_rtt 2>/dev/null   | awk '{s+=$1; n++} END {printf "samples=%d  avg=%.3f ms\n", n, s/n*1000}'
+ 1755  2026-12-13 10:09:01  cd scenario_2/
+ 1756  2026-12-13 10:09:01  ls
+ 1757  2026-12-13 10:09:11  tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt" -T fields -e tcp.analysis.ack_rtt 2>/dev/null   | awk '{s+=$1; n++} END {printf "samples=%d  avg=%.3f ms\n", n, s/n*1000}'
+ 1758  2026-12-13 10:09:36  mkdir -p screenshots
+ 1759  2026-12-13 10:09:47  wireshark http_capture.pcap &
+ 1760  2026-12-13 10:21:24  ls screenshots/
+ 1761  2026-12-13 10:22:25  cat > wireshark_analysis.txt << 'EOF'
+==================================================================
+ Wireshark / tshark Analysis Report - Scenario 2.2
+ Files analysed : http_capture.pcap (24 packets)
+                  dns_capture.pcap  (22 packets)
+ Tools          : Wireshark (GUI) + tshark (CLI, used to get exact numbers)
+ Screenshots    : see ./screenshots/
+==================================================================
+Q1. How many TCP connections were established?
+Answer: 2 TCP connections (both complete: handshake, data, teardown).
+Method : display filter  tcp.flags.syn==1 && tcp.flags.ack==0
+         Cross-checked with Statistics -> Conversations -> TCP.
+    |                        | (neverssl.com)        |        |       |
+    |                        | (example.com)         |        |       |
+Total frames = 13 + 11 = 24 (equal to the packets in the capture).
+Screenshot: screenshots/01_tcp_conversations.png
+            screenshots/03_tcp_handshake_http.png
+            screenshots/05_graphical_handshake.png (flow graph)
+Q2. How many DNS queries were recorded, and for which domains?
+Answer: 11 DNS queries (and 11 matching responses = 22 packets).
+Method : tshark -r dns_capture.pcap -Y "dns.flags.response==0"
+  Domain                          | A (type 1) | AAAA (type 28)
+  github.com                      |     1      |       1
+  google.com                      |     1      |       1
+  wikipedia.org                   |     1      |       1
+  debian.org                      |     1      |       1
+  kernel.org                      |     1      |       1
+  connectivity-check.ubuntu.com   |     1      |       -
+  Total                           |     6      |       5   = 11
+Notes:
+    made by Ubuntu (NetworkManager connectivity check).
+Screenshot: screenshots/04_dns_queries.png
+Q3. Is there packet loss? (TCP retransmission check)
+Answer: NO. 0 retransmissions were found.
+Method : display filter  tcp.analysis.retransmission
+         tshark -r http_capture.pcap -Y "tcp.analysis.retransmission" | wc -l
+Also: tcpdump reported "0 packets dropped by kernel" for all captures,
+and every connection ended cleanly with FIN/ACK.
+Screenshot: screenshots/02_retransmission_filter.png
+Q4. What is the average response time (RTT)?
+Answer: average TCP ACK RTT = 0.734 ms (13 samples).
+Method : tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt"
+  Min = 0.023 ms    Max = 6.229 ms    Average = 0.734 ms
+Interpretation / honest caveat:
+  This RTT measures the time between a packet and its ACK as seen on
+  this VM. Because VMware NAT answers on behalf of the remote server,
+  the value reflects the VM <-> NAT gateway delay, not the true
+  internet latency to neverssl.com or example.com.
+  Application-level response time is much larger: for neverssl.com
+  the HTTP "200 OK" arrived about 6.4 s after the GET request
+==================================================================
+EOF
+ 1762  2026-12-13 10:22:33  head -20 wireshark_analysis.txt 
+ 1763  2026-12-13 10:22:55  cd ..
+ 1764  2026-12-13 10:23:04  git add -A
+ 1765  2026-12-13 10:23:15  git commit -m "feat(scenario-2): add wireshark analysis report and screenshots"
+ 1766  2026-12-13 10:24:42  cd scenario_2/
+ 1767  2026-12-13 10:25:06  cat > port_check.sh << 'EOF'
+set -u
+HOST="${1:-localhost}"
+TIMEOUT=3
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPORT="${SCRIPT_DIR}/port_check_report.txt"
+PORTS=("80:HTTP (web server)" "22:SSH" "3306:MySQL")
+check_telnet() {
+    local host="$1" port="$2"
+}
+check_nc() {
+    nc -z -w "$TIMEOUT" "$1" "$2" >/dev/null 2>&1
+}
+log() { echo "$*" | tee -a "$REPORT"; }
+: > "$REPORT"
+log "=============================================="
+log " Port Check Report"
+log " Target : ${HOST}"
+log " Date   : $(date '+%F %T')"
+log "=============================================="
+log ""
+log "$(printf '%-6s %-22s %-10s %-10s' PORT SERVICE TELNET NETCAT)"
+log "--------------------------------------------------"
+open_count=0
+for entry in "${PORTS[@]}"; do
+    port="${entry%%:*}"
+    service="${entry#*:}"
+    if check_telnet "$HOST" "$port"; then t="OPEN"; else t="CLOSED"; fi
+    if check_nc "$HOST" "$port";     then n="OPEN"; else n="CLOSED"; fi
+    [[ "$t" == "OPEN" ]] && open_count=$((open_count + 1))
+    log "$(printf '%-6s %-22s %-10s %-10s' "$port" "$service" "$t" "$n")"
+done
+log ""
+log "Summary: ${open_count} of ${#PORTS[@]} ports are open on ${HOST}."
+log ""
+log "Notes:"
+log " - Port 80 open   : nginx is running and accepting connections."
+log " - Port 22 closed : no SSH server installed/running (openssh-server)."
+log " - Port 3306 closed: MySQL/MariaDB is not installed on this host."
+log " - Testing 'localhost' checks the service itself; testing from"
+log "   another machine would also verify firewall/network reachability."
+EOF
+ 1768  2026-12-13 10:25:06  chmod +x port_check.sh
+ 1769  2026-12-13 10:25:06  ./port_check.sh
+ 1770  2026-12-13 10:25:43  git log --oneline 
+ 1771  2026-12-13 10:26:51  cd ~/SHAMSI_network_01/scenario_2
+ 1772  2026-12-13 10:26:51  bash -n port_check.sh && echo "SYNTAX OK"
+ 1773  2026-12-13 10:26:51  grep -n "telnet\|check_" port_check.sh
+ 1774  2026-12-13 10:27:13  sudo apt install -y openssh-server
+ 1775  2026-12-13 10:27:27  sudo systemctl start ssh
+ 1776  2026-12-13 10:27:27  ./port_check.sh        # حالا باید 22 هم OPEN باشه
+ 1777  2026-12-13 10:27:56  cd ~/SHAMSI_network_01
+ 1778  2026-12-13 10:27:56  git add -A
+ 1779  2026-12-13 10:27:56  git commit -m "feat(scenario-2): add port_check script and report"
+ 1780  2026-12-13 10:27:56  git log --oneline
+ 1781  2026-12-13 10:28:01  ip -s link show ens33 | head -8      # L1/L2
+ 1782  2026-12-13 10:28:01  ip neigh show                        # L2 (ARP)
+ 1783  2026-12-13 10:28:01  ping -c 2 192.168.75.2               # L3
+ 1784  2026-12-13 10:28:02  ss -tlnp | grep ':80'                # L4
+ 1785  2026-12-13 10:28:02  curl -sI http://localhost | head -3  # L7
+ 1786  2026-12-13 10:29:19  log "Notes:"
+ 1787  2026-12-13 10:29:19  log " - Status is determined live by attempting a TCP connection."
+ 1788  2026-12-13 10:29:19  log " - OPEN   = a service accepted the connection on that port."
+ 1789  2026-12-13 10:29:20  log " - CLOSED = connection refused or timed out (no service listening,"
+ 1790  2026-12-13 10:29:20  log "            or blocked by a firewall)."
+ 1791  2026-12-13 10:29:20  log " - Testing 'localhost' checks the service itself; testing from"
+ 1792  2026-12-13 10:29:20  log "   another machine would also verify firewall/network reachability."
+ 1793  2026-12-13 10:29:24  cd ~/SHAMSI_network_01/scenario_2
+ 1794  2026-12-13 10:29:24  ./port_check.sh
+ 1795  2026-12-13 10:29:52  cat > osi_troubleshooting.md << 'EOF'
+All example outputs below come from a real run on Ubuntu 22.04
+| # | Layer | What it does | Example |
+|---|-------|--------------|---------|
+| 7 | **Application** | Interface to network services used by apps/users | HTTP, DNS, SSH, FTP |
+| 6 | **Presentation** | Data format, encryption, compression | TLS/SSL, JSON, UTF-8 |
+| 5 | **Session** | Opens, maintains and closes sessions between hosts | NetBIOS, RPC, TLS session |
+| 4 | **Transport** | End-to-end delivery, ports, reliability | TCP, UDP |
+| 3 | **Network** | Logical addressing and routing between networks | IP, ICMP, routers |
+| 2 | **Data Link** | Frames, MAC addressing, delivery inside one LAN | Ethernet, ARP, switches |
+| 1 | **Physical** | Bits on the medium: cables, signals, NICs | Cable, Wi-Fi, link LED |
+Rule: **work bottom-up**. If a lower layer is broken, everything above it fails,
+so there is no point debugging HTTP when the cable is unplugged.
+virtual adapter connected in VMware settings?)
+```bash
+ip link show ens33          # look for "state UP" and LOWER_UP
+ethtool ens33               # speed, duplex, "Link detected: yes"
+```
+Healthy result seen: `ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> ... state UP`
+gateway's MAC via ARP? Switch port / VLAN problems?
+```bash
+ip -s link show ens33       # RX/TX errors and dropped counters
+ip neigh show               # ARP table (IP -> MAC)
+arp -n                      # same, classic tool
+```
+Healthy result seen: RX/TX `errors 0, dropped 0`, and
+`192.168.75.2 dev ens33 lladdr 00:50:56:e7:01:b4` (gateway MAC known).
+If the entry is `FAILED` or `INCOMPLETE`, the gateway is unreachable at L2.
+the gateway and an external IP? Is a route missing?
+```bash
+ip addr show ens33          # IP and netmask (192.168.75.138/24)
+ip route                    # default via 192.168.75.2
+ping -c 2 192.168.75.2      # gateway reachable?
+ping -c 2 8.8.8.8           # internet reachable by IP (no DNS needed)
+traceroute 8.8.8.8          # where does the path break?
+```
+Healthy result seen: `2 packets transmitted, 2 received, 0% packet loss`,
+avg RTT 0.664 ms.
+Tip: if `ping 8.8.8.8` works but `ping google.com` fails, the problem is DNS (L7), not L3.
+port? Is the connection established?
+```bash
+ss -tlnp | grep ':80'       # is anything listening?
+nc -zv <server-ip> 80       # can we open a TCP connection?
+telnet <server-ip> 80       # same test with telnet
+sudo ufw status             # firewall rules
+sudo iptables -L -n         # low-level firewall rules
+```
+Healthy result seen: `LISTEN 0 511 0.0.0.0:80`.
+connections? Session timeouts or resets?
+```bash
+ss -tan state established   # active sessions
+ss -s                       # summary: established / time-wait / orphaned
+```
+version or cipher? Wrong character encoding?
+```bash
+openssl s_client -connect <server>:443 -servername <server>   # TLS handshake and certificate
+curl -vI https://<server>   # shows TLS negotiation and certificate errors
+curl -sI http://localhost | grep -i content-type   # content type / encoding
+```
+right HTTP status? Is the app/nginx running? Errors in logs?
+```bash
+nslookup example.com                     # or: dig example.com
+curl -I http://localhost                 # HTTP status code
+systemctl status nginx --no-pager        # is the service running?
+sudo tail -n 20 /var/log/nginx/error.log # application errors
+```
+Healthy result seen: `HTTP/1.1 200 OK`, `Server: nginx/1.18.0 (Ubuntu)`.
+Common codes: 200 OK, 403 Forbidden, 404 Not Found, 502 Bad Gateway, 503 Unavailable.
+| Layer | Main question | Main tool/command |
+|-------|---------------|-------------------|
+| 1 Physical | Is the link up? | `ip link`, `ethtool` |
+| 2 Data Link | Does ARP work? Any errors? | `ip neigh`, `ip -s link` |
+| 3 Network | Is IP/route OK? Reachable? | `ping`, `ip route`, `traceroute` |
+| 4 Transport | Is the port open? | `ss -tlnp`, `nc -zv`, `telnet` |
+| 5 Session | Are sessions healthy? | `ss -tan`, `ss -s` |
+| 6 Presentation | Is TLS/cert OK? | `openssl s_client`, `curl -v` |
+| 7 Application | Does DNS/HTTP work? | `nslookup`, `curl -I`, `systemctl` |
+EOF
+ 1796  2026-12-13 10:29:56  cat osi_troubleshooting.md | head -30
+ 1797  2026-12-13 10:30:39  cd ~/SHAMSI_network_01
+ 1798  2026-12-13 10:30:39  git add -A
+ 1799  2026-12-13 10:30:39  git commit -m "feat(scenario-2): add OSI troubleshooting guide; refine port_check notes"
+ 1800  2026-12-13 10:30:39  git log --oneline
+ 1801  2026-12-13 10:30:50  git log --oneline 
+ 1802  2026-12-13 11:14:59  cd ~/SHAMSI_network_01/scenario_2
+ 1803  2026-12-13 11:14:59  sed -i '/^log "Notes:"/,$d' port_check.sh
+ 1804  2026-12-13 11:14:59  tail -5 port_check.sh
+ 1805  2026-12-13 11:15:12  cat >> port_check.sh << 'EOF'
+log "Notes:"
+log " - Status is determined live by attempting a TCP connection."
+log " - OPEN   = a service accepted the connection on that port."
+log " - CLOSED = connection refused or timed out (no service listening,"
+log "            or blocked by a firewall)."
+log " - Testing 'localhost' checks the service itself; testing from"
+log "   another machine would also verify firewall/network reachability."
+EOF
+ 1806  2026-12-13 11:15:12  bash -n port_check.sh && echo "SYNTAX OK"
+ 1807  2026-12-13 11:15:12  ./port_check.sh
+ 1808  2026-12-13 11:15:35  rm osi_troubleshooting.md
+ 1809  2026-12-13 11:15:35  vim osi_troubleshooting.md
+ 1810  2026-12-13 11:17:00  wc -l osi_troubleshooting.md        # باید حدود 120 خط باشه
+ 1811  2026-12-13 11:17:00  grep -c "^### Layer" osi_troubleshooting.md   # باید 7 باشه
+ 1812  2026-12-13 11:17:00  tail -8 osi_troubleshooting.md      # باید به Decision flow ختم بشه
+ 1813  2026-12-13 11:17:05  cd ~/SHAMSI_network_01
+ 1814  2026-12-13 11:17:05  git add -A
+ 1815  2026-12-13 11:17:05  git commit -m "fix(scenario-2): repair osi_troubleshooting.md and make port_check notes dynamic"
+ 1816  2026-12-13 11:17:05  git log --oneline | head -3
+ 1817  2026-12-13 11:17:28  ls
+ 1818  2026-12-13 11:17:32  cd scenario_2/
+ 1819  2026-12-13 11:17:33  ls
+ 1820  2026-12-13 11:20:47  cd ..
+ 1821  2026-12-13 11:20:48  ls
+ 1822  2026-12-13 11:20:52  cd scenario_3
+ 1823  2026-12-13 11:21:08  vim setup_firewall.sh
+ 1824  2026-12-13 11:22:15  ls
+ 1825  2026-12-13 11:22:23  chmod +x setup_firewall.sh 
+ 1826  2026-12-13 11:22:50  bash -n setup_firewall.sh && echo "ok"
+ 1827  2026-12-13 11:23:29  sudo ALLOWED_SSH_NET=192.168.75.0/24 ./setup_firewall.sh 
+ 1828  2026-12-13 11:24:07  curl -sI http://localhost |head -1
+ 1829  2026-12-13 11:24:43  ./../scenario_2/port_check.sh |sed -n '8,12p'
+ 1830  2026-12-13 11:25:28  cd ~/SHAMSI_network_01
+ 1831  2026-12-13 11:25:28  git add -A
+ 1832  2026-12-13 11:25:28  git commit -m "feat(scenario-3): add UFW firewall setup script and active rules"
+ 1833  2026-12-13 11:26:31  cd ..
+ 1834  2026-12-13 11:26:40  ls
+ 1835  2026-12-13 11:26:42  cd SHAMSI_network_01/
+ 1836  2026-12-13 11:26:43  ls
+ 1837  2026-12-13 11:26:47  cd scenario_3
+ 1838  2026-12-13 11:27:10  vim monitor_suspicious.sh
+ 1839  2026-12-13 11:27:41  chmod +x monitor_suspicious.sh
+ 1840  2026-12-13 11:27:41  bash -n monitor_suspicious.sh && echo "SYNTAX OK"
+ 1841  2026-12-13 11:27:41  sudo ./monitor_suspicious.sh
+ 1842  2026-12-13 11:28:24  for i in 1 2 3; do ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no fakeuser@localhost; done
+ 1843  2026-12-13 11:28:47  ./monitor_suspicious.sh 
+ 1844  2026-12-13 11:30:10  sudo chown $USER:$USER security_report.txt firewall_rules.txt
+ 1845  2026-12-13 11:30:18  for i in 1 2 3; do   ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password       -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 fakeuser@localhost; done
+ 1846  2026-12-13 11:30:55  sudo grep "Failed password" /var/log/auth.log | tail -3
+ 1847  2026-12-13 11:31:06  sudo ./monitor_suspicious.sh
+ 1848  2026-12-13 11:31:06  sudo THRESHOLD=0 ./monitor_suspicious.sh | sed -n '/1) Remote/,/2) Failed/p'
+ 1849  2026-12-13 11:31:41  ./setup_firewall.sh 
+ 1850  2026-12-13 11:31:49  sudo ./setup_firewall.sh 
+ 1851  2026-12-13 11:33:03  sed -i 's|grep "Failed password" "\$AUTH_LOG"|grep "sshd.*Failed password" "$AUTH_LOG"|' monitor_suspicious.sh
+ 1852  2026-12-13 11:33:03  sed -i 's|grep "Failed password"$|grep "sshd.*Failed password"|' monitor_suspicious.sh
+ 1853  2026-12-13 11:33:03  grep -n "Failed password" monitor_suspicious.sh
+ 1854  2026-12-13 11:34:02  sed -i '/^    # ---- 3) Remote IPs on ports > 1000 ----/,/^    echo "=============== END OF REPORT/c\
+    section "3) Remote IPs connected to non-standard ports (> 1000)"\
+    echo "# Established connections where the REMOTE port is > 1000"\
+    echo "# COUNT  REMOTE_IP:PORT"\
+    ss -ntH state established | awk '"'"'{ip=$4; sub(":[0-9]+$","",ip); n=split($4,a,":"); if (a[n]+0>1000) print $4}'"'"' | sort | uniq -c | sort -rn\
+    echo\
+    echo "# Established connections where the LOCAL port is > 1000 (client side), by remote IP"\
+    ss -ntH state established | awk '"'"'{n=split($3,l,":"); if (l[n]+0>1000) {r=$4; sub(":[0-9]+$","",r); print r}}'"'"' | sort | uniq -c | sort -rn\
+    echo\
+    echo "# Local listening ports > 1000 (services exposed on this host)"\
+    ss -tlnH | awk '"'"'{n=split($4,a,":"); if (a[n]+0 > 1000) print $4}'"'"' | sort -u\
+\
+    echo\
+    echo "=============== END OF REPORT ==============="' monitor_suspicious.sh
+ 1855  2026-12-13 11:34:31  vim monitor_suspicious.sh 
+ 1856  2026-12-13 11:36:14  sudo chown $USER:$USER *.txt
+ 1857  2026-12-13 11:36:14  bash -n monitor_suspicious.sh && echo "SYNTAX OK"
+ 1858  2026-12-13 11:36:14  sudo ./monitor_suspicious.sh | sed -n '/2) Failed/,$p'
+ 1859  2026-12-13 11:37:53  cd ~/SHAMSI_network_01
+ 1860  2026-12-13 11:37:53  git add -A
+ 1861  2026-12-13 11:37:53  git commit -m "feat(scenario-3): add suspicious traffic monitor and security report"
+ 1862  2026-12-13 11:37:53  git log --oneline | head -3
+ 1863  2026-12-13 11:39:00  cd ~/SHAMSI_network_01/scenario_4
+ 1864  2026-12-13 11:39:00  # قبل از تغییر: backup و وضعیت فعلی
+ 1865  2026-12-13 11:39:00  sudo cp /etc/hosts /tmp/hosts.backup
+ 1866  2026-12-13 11:39:00  resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
+ 1867  2026-12-13 11:39:00  # 1) اضافه کردن رکوردها به /etc/hosts
+ 1868  2026-12-13 11:39:00  sudo tee -a /etc/hosts > /dev/null << 'EOF'
+EOF
+ 1869  2026-12-13 11:39:00  tail -5 /etc/hosts
+ 1870  2026-12-13 11:39:00  # 2) تغییر DNS به 1.1.1.1 (موقتی، روی ens33)
+ 1871  2026-12-13 11:39:00  sudo resolvectl dns ens33 1.1.1.1
+ 1872  2026-12-13 11:39:00  resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
+ 1873  2026-12-13 11:39:00  # 3) تست‌ها
+ 1874  2026-12-13 11:39:00  getent hosts app.local db.local cache.local
+ 1875  2026-12-13 11:39:00  ping -c 2 -W 2 app.local
+ 1876  2026-12-13 11:39:01  nslookup google.com
+ 1877  2026-12-13 11:39:07  sudo resolvectl flush-caches
+ 1878  2026-12-13 11:39:07  sudo timeout 8 tcpdump -nn -i ens33 port 53 -c 4 &
+ 1879  2026-12-13 11:39:07  sleep 1; nslookup google.com > /dev/null; wait
+ 1880  2026-12-13 11:42:44  vim dns_config.txt
+ 1881  2026-12-13 11:43:19  cd ~/SHAMSI_network_01
+ 1882  2026-12-13 11:43:19  git add -A
+ 1883  2026-12-13 11:43:19  git commit -m "feat(scenario-4): add DNS config (hosts records, 1.1.1.1) and test report"
+ 1884  2026-12-13 11:43:31  cd ~/SHAMSI_network_01/scenario_4
+ 1885  2026-12-13 11:43:31  echo "=== ip route ==="; ip route
+ 1886  2026-12-13 11:43:31  echo "=== route -n ==="; route -n
+ 1887  2026-12-13 11:43:31  echo "=== traceroute ==="; traceroute -n 8.8.8.8
+ 1888  2026-12-13 11:44:01  echo "=== mtr report ==="; mtr -n -r -c 5 8.8.8.8
+ 1889  2026-12-13 11:44:35  traceroute -I -n 8.8.8.8
+ 1890  2026-12-13 11:45:57  sudo ufw disable 
+ 1891  2026-12-13 11:46:05  traceroute -I -n 8.8.8.8
+ 1892  2026-12-13 11:46:15  sudo ufw
+ 1893  2026-12-13 11:46:36  sudo ufw enable 
+ 1894  2026-12-13 11:46:48  cd ~/SHAMSI_network_01/scenario_4
+ 1895  2026-12-13 11:46:48  { echo "=== 1) Routing table: ip route ==="; ip route; echo; echo "=== 1b) Routing table: route -n ==="; route -n; echo; echo "=== 2) traceroute -n 8.8.8.8 (UDP, default) ==="; traceroute -n -m 5 8.8.8.8; echo; echo "=== 3) mtr report (5 cycles) ==="; mtr -n -r -c 5 8.8.8.8; } > /tmp/routing_raw.txt 2>&1
+ 1896  2026-12-13 11:47:03  wc -l /tmp/routing_raw.txt
+ 1897  2026-12-13 11:47:24  vim routing_analysis.txt
+ 1898  2026-12-13 11:47:50  cd ~/SHAMSI_network_01
+ 1899  2026-12-13 11:47:50  git add -A
+ 1900  2026-12-13 11:47:50  git commit -m "feat(scenario-4): add routing analysis"
+ 1901  2026-12-13 11:48:49  cd ~/SHAMSI_network_01/scenario_4
+ 1902  2026-12-13 11:48:49  grep -n "traceroute -I" routing_analysis.txt
+ 1903  2026-12-13 11:49:26  vim routing_analysis.txt 
+ 1904  2026-12-13 11:50:49  { echo; echo "=================== RAW OUTPUT ==================="; cat /tmp/routing_raw.txt; } >> routing_analysis.txt
+ 1905  2026-12-13 11:50:49  tail -30 routing_analysis.txt
+ 1906  2026-12-13 11:51:06  cd ~/SHAMSI_network_01
+ 1907  2026-12-13 11:51:06  git add -A
+ 1908  2026-12-13 11:51:06  git commit -m "docs(scenario-4): correct traceroute -I note and append raw output"
+ 1909  2026-12-13 11:51:24  cd ~/SHAMSI_network_01/scenario_4
+ 1910  2026-12-13 11:51:42  vim network_topology.txt
+ 1911  2026-12-13 11:52:24  cd ~/SHAMSI_network_01
+ 1912  2026-12-13 11:52:24  git add -A
+ 1913  2026-12-13 11:52:24  git commit -m "feat(scenario-4): add network topology"
+ 1914  2026-12-13 11:52:24  git log --oneline | head -3
+ 1915  2026-12-13 11:52:43  grep -n "UFW" routing_analysis.txt
+ 1916  2026-12-13 11:53:09  cd ~/SHAMSI_network_01/scenario_4
+ 1917  2026-12-13 11:53:09  grep -n "UFW" routing_analysis.txt
+ 1918  2026-12-13 11:53:10  grep -c "RAW OUTPUT" routing_analysis.txt
+ 1919  2026-12-13 11:53:21  cd ~/SHAMSI_network_01/scenario_5
+ 1920  2026-12-13 11:53:21  { echo "=== netstat -tuln ==="; netstat -tuln; echo; echo "=== ss -tuln ==="; ss -tuln; echo; echo "=== active TCP connections ==="; ss -tn; echo; echo "=== UDP sockets (all) ==="; ss -uan; } > /tmp/proto_raw.txt 2>&1
+ 1921  2026-12-13 11:53:21  cat /tmp/proto_raw.txt
+ 1922  2026-12-13 11:53:35  vim tcp_vs_udp.md
+ 1923  2026-12-13 11:56:15  sudo ss -ulnp | grep -E '34377|54693'
+ 1924  2026-12-13 11:56:35  cd ~/SHAMSI_network_01/scenario_5
+ 1925  2026-12-13 11:56:35  cp /tmp/proto_raw.txt protocols_in_use.txt
+ 1926  2026-12-13 11:56:35  grep -c "^|" tcp_vs_udp.md        # جدول‌ها: باید حدود 15 خط
+ 1927  2026-12-13 11:56:35  cd ~/SHAMSI_network_01
+ 1928  2026-12-13 11:56:35  git add -A
+ 1929  2026-12-13 11:56:35  git commit -m "feat(scenario-5): add TCP vs UDP explanation with real protocol evidence"
+ 1930  2026-12-13 11:57:05  cd ~/SHAMSI_network_01/scenario_5
+ 1931  2026-12-13 11:57:05  vim network_performance.sh
+ 1932  2026-12-13 11:57:33  chmod +x network_performance.sh
+ 1933  2026-12-13 11:57:33  bash -n network_performance.sh && echo "SYNTAX OK"
+ 1934  2026-12-13 11:57:33  ./network_performance.sh
+ 1935  2026-12-13 11:58:51  cd ~/SHAMSI_network_01
+ 1936  2026-12-13 11:58:51  git add -A
+ 1937  2026-12-13 11:58:51  git commit -m "feat(scenario-5): add network performance script and report"
+ 1938  2026-12-13 11:58:51  git log --oneline | head -3
+ 1939  2026-12-13 11:59:00  cd ~/SHAMSI_network_01
+ 1940  2026-12-13 11:59:00  history -a
+ 1941  2026-12-13 11:59:00  HISTTIMEFORMAT="%F %T  " history > commands_history.txt
+ 1942  2026-12-13 11:59:00  wc -l commands_history.txt
+ 1943  2026-12-13 11:59:37  grep -inE "password|passwd|token|secret" commands_history.txt | head
+ 1944  2026-12-13 11:59:48  cp ~/installed_packages.txt ~/SHAMSI_network_01/
+ 1945  2026-12-13 12:00:05  vim README.md
+ 1946  2026-12-13 12:00:21  cd ~/SHAMSI_network_01
+ 1947  2026-12-13 12:00:21  tree -L 2
+ 1948  2026-12-13 12:01:37  cd ~/SHAMSI_network_01
+ 1949  2026-12-13 12:01:37  grep -n "mkdir -p ~/\${LNAME}_network_01\|SHAMSI_network_01\|LNAME=" commands_history.txt | head -5
+ 1950  2026-12-13 12:02:31  HISTTIMEFORMAT="%F %T  " history | awk -v n=663 '$1 >= n' > commands_history.txt

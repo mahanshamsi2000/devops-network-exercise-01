@@ -1,0 +1,21 @@
+ii  bind9-dnsutils                             1:9.18.39-0ubuntu0.22.04.8                       amd64        Clients provided with BIND 9
+ii  dnsutils                                   1:9.18.39-0ubuntu0.22.04.8                       all          Transitional package for bind9-dnsutils
+ii  iperf3                                     3.9-1+deb11u1ubuntu0.1                           amd64        Internet Protocol bandwidth measuring tool
+ii  libnginx-mod-http-geoip2                   1.18.0-6ubuntu14.24                              amd64        GeoIP2 HTTP module for Nginx
+ii  libnginx-mod-http-image-filter             1.18.0-6ubuntu14.24                              amd64        HTTP image filter module for Nginx
+ii  libnginx-mod-http-xslt-filter              1.18.0-6ubuntu14.24                              amd64        XSLT Transformation module for Nginx
+ii  libnginx-mod-mail                          1.18.0-6ubuntu14.24                              amd64        Mail module for Nginx
+ii  libnginx-mod-stream                        1.18.0-6ubuntu14.24                              amd64        Stream module for Nginx
+ii  libnginx-mod-stream-geoip2                 1.18.0-6ubuntu14.24                              amd64        GeoIP2 Stream module for Nginx
+rc  mtr                                        0.95-1                                           amd64        Full screen ncurses and X11 traceroute tool
+ii  mtr-tiny                                   0.95-1                                           amd64        Full screen ncurses traceroute tool
+ii  net-tools                                  1.60+git20181103.0eebece-1ubuntu5.4              amd64        NET-3 networking toolkit
+ii  netcat-openbsd                             1.218-4ubuntu1                                   amd64        TCP/IP swiss army knife
+ii  nginx                                      1.18.0-6ubuntu14.24                              amd64        small, powerful, scalable web/proxy server
+ii  nginx-common                               1.18.0-6ubuntu14.24                              all          small, powerful, scalable web/proxy server - common files
+ii  nginx-core                                 1.18.0-6ubuntu14.24                              amd64        nginx web/proxy server (standard version)
+ii  tcpdump                                    4.99.1-3ubuntu0.2                                amd64        command-line network traffic analyzer
+ii  telnet                                     0.17-44build1                                    amd64        basic telnet client
+ii  traceroute                                 1:2.1.0-2                                        amd64        Traces the route taken by packets over an IPv4/IPv6 network
+ii  tshark                                     3.6.2-2                                          amd64        network traffic analyzer - console version
+ii  ufw                                        0.36.1-4ubuntu0.1                                all          program for managing a Netfilter firewall
