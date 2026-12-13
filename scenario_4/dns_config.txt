@@ -1,0 +1,68 @@
+==================================================================
+ DNS Configuration Report - Scenario 4.1
+ Host : mahan-virtual-machine (Ubuntu 22.04, VMware NAT)
+ Date : 2026-12-13
+==================================================================
+
+1. /etc/hosts - records added
+------------------------------------------------------------------
+Command (appended with sudo tee -a /etc/hosts):
+
+    192.168.1.10  app.local
+    192.168.1.11  db.local
+    192.168.1.12  cache.local
+
+Backup of the original file: /tmp/hosts.backup
+Note: no service restart is needed after editing /etc/hosts.
+
+Verification:
+    $ getent hosts app.local db.local cache.local
+    192.168.1.10    app.local
+    192.168.1.11    db.local
+    192.168.1.12    cache.local
+
+2. DNS server changed to 1.1.1.1
+------------------------------------------------------------------
+Method: resolvectl (systemd-resolved), applied on interface ens33.
+I chose this instead of editing Netplan because it is temporary
+(reverts on reboot / network restart) and cannot break connectivity.
+
+    Before : DNS Servers: 192.168.75.2   (VMware NAT, from DHCP)
+    Command: sudo resolvectl dns ens33 1.1.1.1
+    After  : DNS Servers: 1.1.1.1
+
+Permanent alternative (not applied): set it in
+/etc/systemd/resolved.conf  ->  DNS=1.1.1.1
+then: sudo systemctl restart systemd-resolved
+
+3. Tests
+------------------------------------------------------------------
+a) ping app.local
+    PING app.local (192.168.1.10) 56(84) bytes of data.
+    2 packets transmitted, 2 received, 0% packet loss
+    rtt min/avg/max = 0.467/0.559/0.652 ms
+   -> Name was resolved from /etc/hosts and the ping succeeded.
+   Honest note: this subnet (192.168.1.0/24) does not exist on my VM.
+   The reply (ttl=128, sub-millisecond) comes from the VMware NAT
+   gateway, not from a real server, so a successful ping does not prove
+   that a host with this IP exists.
+
+b) nslookup google.com
+    Server: 127.0.0.53 (local systemd-resolved stub), 6 A records returned.
+   The stub forwards to the upstream server configured above.
+
+c) Proof that the NEW DNS server (1.1.1.1) is really used
+   Capture: sudo timeout 8 tcpdump -nn -i ens33 port 53 -c 4
+    192.168.75.138.43364 > 1.1.1.1.53: A? google.com.
+    1.1.1.1.53 > 192.168.75.138.43364: 6/0/0 A 142.251.14.101, ...
+    192.168.75.138.56904 > 1.1.1.1.53: AAAA? google.com.
+    1.1.1.1.53 > 192.168.75.138.56904: 0/0/0
+   -> Queries leave the VM towards 1.1.1.1 port 53, so the change works.
+
+4. Why nslookup shows 127.0.0.53
+------------------------------------------------------------------
+Ubuntu 22.04 runs a local stub resolver (systemd-resolved) on
+127.0.0.53. Applications always ask the stub, and the stub forwards to
+the real upstream DNS (now 1.1.1.1). Use "resolvectl status" or a packet
+capture to see the real upstream server.
+==================================================================
