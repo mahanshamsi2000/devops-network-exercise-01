@@ -1,0 +1,72 @@
+==================================================================
+ Network Topology - Scenario 4.3 (hypothetical company network)
+==================================================================
+
+1. Description
+------------------------------------------------------------------
+Network : 192.168.1.0/24
+Type    : Star topology (every device connects to one central switch)
+
+Devices:
+  - 1 Router  : 192.168.1.1   (default gateway, connects LAN to Internet)
+  - 1 Switch  : layer-2 device, no IP needed for forwarding
+  - 3 Servers : Web   192.168.1.10
+                DB    192.168.1.11
+                Cache 192.168.1.12
+  - 10 user PCs : 192.168.1.100 - 192.168.1.110 (as given in the exercise)
+
+Note: the range 192.168.1.100-110 actually contains 11 addresses; the
+exercise says 10 PCs, so 10 of these 11 addresses are used
+(PC1..PC10 = .100 to .109, and .110 stays free/reserved).
+
+2. ASCII diagram
+------------------------------------------------------------------
+
+                         [ Internet ]
+                              |
+                     +------------------+
+                     |      ROUTER      |
+                     |   192.168.1.1    |
+                     +------------------+
+                              |
+                     +------------------+
+                     |      SWITCH      |
+                     +------------------+
+                    /  /  /   |   \  \  \
+        ------------  /  /    |    \  \  ------------
+       |             |  |     |     |  |            |
+ +-----------+ +-----------+ +-----------+   +--------------------+
+ | Web Server| | DB Server | |Cache Serv.|   |  10 User PCs       |
+ |192.168.1.10| |192.168.1.11| |192.168.1.12| | .100 ... .109      |
+ +-----------+ +-----------+ +-----------+   +--------------------+
+
+Simplified view:
+
+   Internet
+      |
+   [Router 192.168.1.1]
+      |
+   [Switch]
+      |-- Web   (192.168.1.10)
+      |-- DB    (192.168.1.11)
+      |-- Cache (192.168.1.12)
+      |-- PC1 (.100) ... PC10 (.109)
+
+3. What happens if the Switch fails?
+------------------------------------------------------------------
+The switch is the single point of failure (SPOF) of a star topology:
+
+  - All devices lose connectivity to each other: PCs cannot reach the
+    servers, and the Web server cannot talk to the DB or Cache.
+  - The router is still alive but isolated from the whole LAN, so nobody
+    can reach the Internet and no outside user can reach the Web server.
+  - The application goes completely down (web -> db/cache traffic is cut).
+  - Each device itself keeps working; only the network between them fails.
+
+How to reduce the risk:
+  - Add a second (redundant) switch and connect devices/uplinks to both
+    (with STP/LACP to avoid loops).
+  - Use dual NICs (bonding) on the servers.
+  - Keep a spare switch and monitor with ping/SNMP to detect failure fast.
+  - Use UPS power for the switch and router.
+==================================================================
