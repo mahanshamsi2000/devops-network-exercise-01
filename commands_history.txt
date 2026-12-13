@@ -1,142 +1,880 @@
- 1604  2026-12-13 12:47:04  192.168.1.12  cache.local
- 1605  2026-12-13 12:47:04  EOF
- 1606  2026-12-13 12:47:04  tail -5 /etc/hosts
- 1607  2026-12-13 12:47:04  # 2) تغییر DNS به 1.1.1.1 (موقتی، روی ens33)
- 1608  2026-12-13 12:47:04  sudo resolvectl dns ens33 1.1.1.1
- 1609  2026-12-13 12:47:04  resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
- 1610  2026-12-13 12:47:04  # 3) تست‌ها
- 1611  2026-12-13 12:47:04  getent hosts app.local db.local cache.local
- 1612  2026-12-13 12:47:04  ping -c 2 -W 2 app.local
- 1613  2026-12-13 12:47:04  nslookup google.com
- 1614  2026-12-13 12:47:04  sudo resolvectl flush-caches
- 1615  2026-12-13 12:47:04  sudo timeout 8 tcpdump -nn -i ens33 port 53 -c 4 &
- 1616  2026-12-13 12:47:04  sleep 1; nslookup google.com > /dev/null; wait
- 1617  2026-12-13 12:47:04  vim dns_config.txt
- 1618  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1619  2026-12-13 12:47:04  git add -A
- 1620  2026-12-13 12:47:04  git commit -m "feat(scenario-4): add DNS config (hosts records, 1.1.1.1) and test report"
- 1621  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/scenario_4
- 1622  2026-12-13 12:47:04  echo "=== ip route ==="; ip route
- 1623  2026-12-13 12:47:04  echo "=== route -n ==="; route -n
- 1624  2026-12-13 12:47:04  echo "=== traceroute ==="; traceroute -n 8.8.8.8
- 1625  2026-12-13 12:47:04  echo "=== mtr report ==="; mtr -n -r -c 5 8.8.8.8
- 1626  2026-12-13 12:47:04  traceroute -I -n 8.8.8.8
- 1627  2026-12-13 12:47:04  sudo ufw disable 
- 1628  2026-12-13 12:47:04  traceroute -I -n 8.8.8.8
- 1629  2026-12-13 12:47:04  sudo ufw
- 1630  2026-12-13 12:47:04  sudo ufw enable 
- 1631  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/scenario_4
- 1632  2026-12-13 12:47:04  { echo "=== 1) Routing table: ip route ==="; ip route; echo; echo "=== 1b) Routing table: route -n ==="; route -n; echo; echo "=== 2) traceroute -n 8.8.8.8 (UDP, default) ==="; traceroute -n -m 5 8.8.8.8; echo; echo "=== 3) mtr report (5 cycles) ==="; mtr -n -r -c 5 8.8.8.8; } > /tmp/routing_raw.txt 2>&1
- 1633  2026-12-13 12:47:04  wc -l /tmp/routing_raw.txt
- 1634  2026-12-13 12:47:04  vim routing_analysis.txt
- 1635  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1636  2026-12-13 12:47:04  git add -A
- 1637  2026-12-13 12:47:04  git commit -m "feat(scenario-4): add routing analysis"
- 1638  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/scenario_4
- 1639  2026-12-13 12:47:04  grep -n "traceroute -I" routing_analysis.txt
- 1640  2026-12-13 12:47:04  vim routing_analysis.txt 
- 1641  2026-12-13 12:47:04  { echo; echo "=================== RAW OUTPUT ==================="; cat /tmp/routing_raw.txt; } >> routing_analysis.txt
- 1642  2026-12-13 12:47:04  tail -30 routing_analysis.txt
- 1643  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1644  2026-12-13 12:47:04  git add -A
- 1645  2026-12-13 12:47:04  git commit -m "docs(scenario-4): correct traceroute -I note and append raw output"
- 1646  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/scenario_4
- 1647  2026-12-13 12:47:04  vim network_topology.txt
- 1648  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1649  2026-12-13 12:47:04  git add -A
- 1650  2026-12-13 12:47:04  git commit -m "feat(scenario-4): add network topology"
- 1651  2026-12-13 12:47:04  git log --oneline | head -3
- 1652  2026-12-13 12:47:04  grep -n "UFW" routing_analysis.txt
- 1653  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/scenario_4
- 1654  2026-12-13 12:47:04  grep -n "UFW" routing_analysis.txt
- 1655  2026-12-13 12:47:04  grep -c "RAW OUTPUT" routing_analysis.txt
- 1656  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/scenario_5
- 1657  2026-12-13 12:47:04  { echo "=== netstat -tuln ==="; netstat -tuln; echo; echo "=== ss -tuln ==="; ss -tuln; echo; echo "=== active TCP connections ==="; ss -tn; echo; echo "=== UDP sockets (all) ==="; ss -uan; } > /tmp/proto_raw.txt 2>&1
- 1658  2026-12-13 12:47:04  cat /tmp/proto_raw.txt
- 1659  2026-12-13 12:47:04  vim tcp_vs_udp.md
- 1660  2026-12-13 12:47:04  sudo ss -ulnp | grep -E '34377|54693'
- 1661  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/scenario_5
- 1662  2026-12-13 12:47:04  cp /tmp/proto_raw.txt protocols_in_use.txt
- 1663  2026-12-13 12:47:04  grep -c "^|" tcp_vs_udp.md        # جدول‌ها: باید حدود 15 خط
- 1664  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1665  2026-12-13 12:47:04  git add -A
- 1666  2026-12-13 12:47:04  git commit -m "feat(scenario-5): add TCP vs UDP explanation with real protocol evidence"
- 1667  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/scenario_5
- 1668  2026-12-13 12:47:04  vim network_performance.sh
- 1669  2026-12-13 12:47:04  chmod +x network_performance.sh
- 1670  2026-12-13 12:47:04  bash -n network_performance.sh && echo "SYNTAX OK"
- 1671  2026-12-13 12:47:04  ./network_performance.sh
- 1672  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1673  2026-12-13 12:47:04  git add -A
- 1674  2026-12-13 12:47:04  git commit -m "feat(scenario-5): add network performance script and report"
- 1675  2026-12-13 12:47:04  git log --oneline | head -3
- 1676  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1677  2026-12-13 12:47:04  history -a
- 1681  2026-12-13 12:47:04  cp ~/installed_packages.txt ~/SHAMSI_network_01/
- 1682  2026-12-13 12:47:04  vim README.md
- 1683  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1684  2026-12-13 12:47:04  tree -L 2
- 1685  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1691  2026-12-13 12:47:04  grep -rn "mahanshamsi\|@gmail" . --include="*.txt" --include="*.md" | grep -v ".git/" | head
- 1692  2026-12-13 12:47:04  git add -A
- 1693  2026-12-13 12:47:04  git commit -m "docs: add README, installed packages and commands history"
- 1694  2026-12-13 12:47:04  git log --oneline | head -3
- 1695  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1700  2026-12-13 12:47:04  git config user.email "ID+username@users.noreply.github.com"
- 1701  2026-12-13 12:47:04  sudo resolvectl revert ens33          # DNS دوباره به 192.168.75.2
- 1702  2026-12-13 12:47:04  sudo cp /tmp/hosts.backup /etc/hosts  # حذف رکوردهای app.local و ...
- 1703  2026-12-13 12:47:04  sudo ufw status                        # فایروال فعال است؛ SSH فقط از 192.168.1.0/24 باز است
- 1704  2026-12-13 12:47:04  git add -A
- 1706  2026-12-13 12:47:04  cd ~/SHAMSI_network_01/
- 1707  2026-12-13 12:47:04  git config user.email "mahanshamsi777@gmail.com"
- 1708  2026-12-13 12:47:04  git config user.name "mahanshamsi2000"
- 1711  2026-12-13 12:47:04  git config user.name
- 1712  2026-12-13 12:47:04  git config user.email
- 1714  2026-12-13 12:47:04  git config user.email "12345678+yourusername@users.noreply.github.com"
- 1715  2026-12-13 12:47:04  git config user.email "134595678+mahanshamsi2000@users.noreply.github.com"
- 1718  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1719  2026-12-13 12:47:04  git add -A
- 1720  2026-12-13 12:47:04  git commit -m "fix: remove personal email from commands history"
- 1721  2026-12-13 12:47:04  git status --short          # باید خالی باشه
- 1722  2026-12-13 12:47:04  git rebase -r --root --exec 'git commit --amend --no-edit --reset-author'
- 1723  2026-12-13 12:47:04  git log --format='%h %ae %s'
- 1724  2026-12-13 12:47:04  git log --format='%ae %ce' | sort -u
- 1725  2026-12-13 12:47:04  cd ~
- 1726  2026-12-13 12:47:04  zip -r SHAMSI_network_01.zip SHAMSI_network_01/ -x "SHAMSI_network_01/.git/*"
- 1727  2026-12-13 12:47:04  unzip -l SHAMSI_network_01.zip | tail -5
- 1728  2026-12-13 12:47:04  cd ~/SHAMSI_network_01
- 1729  2026-12-13 12:47:04  git remote add origin https://github.com/mahanshamsi2000/devops-network-exercise-01.git
- 1730  2026-12-13 12:47:04  git push -u origin main
- 1731  2026-12-13 12:47:04  ping -c 2 8.8.8.8              # اینترنت (L3) سالمه؟
- 1732  2026-12-13 12:47:04  ping -c 2 github.com           # DNS کار می‌کنه؟
- 1733  2026-12-13 12:47:04  resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
- 1734  2026-12-13 12:47:04  cat /etc/hosts | tail -5       # رکوردهای app.local برگشتن؟
- 1735  2026-12-13 12:47:04  sudo systemctl restart systemd-resolved
- 1736  2026-12-13 12:47:04  sudo resolvectl flush-caches
- 1737  2026-12-13 12:47:04  resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
- 1738  2026-12-13 12:47:04  nslookup github.com
- 1739  2026-12-13 12:47:04  sudo nmcli device reapply ens33
- 1740  2026-12-13 12:47:04  # یا
- 1741  2026-12-13 12:47:04  sudo nmcli connection down "Wired connection 1"; sudo nmcli connection up "Wired connection 1"
- 1742  2026-12-13 12:47:04  sudo resolvectl dns ens33 192.168.75.2 8.8.8.8
- 1743  2026-12-13 12:47:04  nslookup github.com
- 1744  2026-12-13 12:47:04  git push -u origin main
- 1745  2026-12-13 12:47:04  sudo apt install -y gh
- 1746  2026-12-13 12:47:04  gh auth login
- 1747  2026-12-13 12:47:04  git push -u origin main
- 1748  2026-12-13 12:47:09  cd ~/SHAMSI_network_01/scenario_5
- 1749  2026-12-13 12:47:09  sed -i 's/DNS over UDP\.\./DNS over UDP./' tcp_vs_udp.md
- 1750  2026-12-13 12:47:09  sed -i 's/ephemeral UDP sockets of system services/UDP sockets owned by avahi-daemon (mDNS service)/' tcp_vs_udp.md
- 1751  2026-12-13 12:47:09  tail -8 tcp_vs_udp.md
- 1752  2026-12-13 12:47:46  vim /tmp/diagram.txt
- 1753  2026-12-13 12:48:01  cd ~/SHAMSI_network_01/scenario_4
- 1754  2026-12-13 12:48:01  S=$(grep -n "^2. ASCII diagram" network_topology.txt | cut -d: -f1)
- 1755  2026-12-13 12:48:01  E=$(grep -n "^Simplified view" network_topology.txt | cut -d: -f1)
- 1756  2026-12-13 12:48:01  echo "S=$S E=$E"
- 1757  2026-12-13 12:48:01  sed -i "$((S+2)),$((E-1))d" network_topology.txt
- 1758  2026-12-13 12:48:01  sed -i "$((S+1))r /tmp/diagram.txt" network_topology.txt
- 1759  2026-12-13 12:48:01  sed -n "$((S-1)),$((S+24))p" network_topology.txt
- 1760  2026-12-13 12:48:16  cd ~/SHAMSI_network_01
- 1761  2026-12-13 12:48:16  vim README.md
- 1762  2026-12-13 12:49:17  cd ~/SHAMSI_network_01
- 1763  2026-12-13 12:49:17  history -a
+LNAME="SHAMSI"
+mkdir -p ~/${LNAME}_network_01/{scenario_1,scenario_2,scenario_3,scenario_4,scenario_5}
+cd ~/SHAMSI_network_01/
+git init
+git config user.name "mahanshamsi2000"
+tree -L 2 2>/dev/null || ls -R
+git branch -m main
+git config --global init.defaultBranch main
+cat > .gitignore << 'EOF'
+# فایل‌های موقت و ویرایشگر
+*.swp
+*~
+.DS_Store
+EOF
+
+ls
+cd scenario_1
+ls
+vim bashsc01.sh
+ls
+chmod +x bashsc01.sh 
+./bashsc01.sh 
+ls
+cat network_info.txt 
+vim bashsc02
+chmod +x bashsc02 
+./bashsc02
+ls
+cat ports_status.txt 
+sudo lsof -nP -iTCP:80 -iTCP:443 -sTCP:LISTEN 2>/dev/null
+ls
+vim bashsc02 bashsc02.sh
+ls
+mv bashsc02 bashsc02.sh
+ls
+ls /etc/netplan/
+sudo cat /etc/netplan/*.yaml
+cat > 01-netcfg.yaml << 'EOF'
+# ============================================================
+# Netplan static IP configuration - Scenario 1.2
+# Interface : ens33 (primary NIC, found via `ip link`)
+# IP        : 192.168.1.100/24
+# Gateway   : 192.168.1.1
+# DNS       : 8.8.8.8, 1.1.1.1
+# NOTE: YAML is indentation-sensitive -> use spaces, never tabs.
+# ============================================================
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+        - 192.168.1.100/24
+      routes:
+        - to: default
+          via: 192.168.1.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 1.1.1.1
+EOF
+
+ls
+cat 01-netcfg.yaml 
+mkdir -p /tmp/netplan_test/etc/netplan
+cp 01-netcfg.yaml /tmp/netplan_test/etc/netplan/
+sudo chmod 600 /tmp/netplan_test/etc/netplan/01-netcfg.yaml 
+sudo netplan generate --root-dir /tmp/netplan_test && echo "SYNTAX OK"
+{   echo "Netplan validation - $(date '+%F %T')";   echo "Real subnet of this VM : 192.168.75.0/24 (VMware NAT)";   echo "File requires subnet   : 192.168.1.0/24";   echo "Decision: validated with 'netplan generate --root-dir', NOT applied,";   echo "          because applying would cut the VM's internet access.";   sudo netplan generate --root-dir /tmp/netplan_test && echo "Result: SYNTAX OK"; } > netplan_validation.txt 2>&1
+cat netplan_validation.txt 
+ls
+vim bashsc03.sh
+mv bashsc03.sh test_connectivity.sh
+ls
+chmod +x test_connectivity.sh 
+./test_connectivity.sh 
+cat connectivity_report.txt 
+mkdir -p helpers
+mv bashsc01.sh helpers/gen_network_info.sh
+mv bashsc02.sh helpers/gen_ports_status.sh
+ls - la
+ls -la
+cd helpers/
+ls
+cd..
+ls
+clear
+cd ~/SHAMSI_network_01/scenario_1/
+bash helpers/gen_ports_status.sh 
+cd ~/SHAMSI_network_01/scenario_1
+cat > helpers/gen_ports_status.sh << 'EOF'
+#!/usr/bin/env bash
+# ============================================================
+# gen_ports_status.sh - Scenario 1.4
+# Generates ports_status.txt (run from the scenario_1 directory)
+# ============================================================
+
+{
+  echo "=============================================="
+  echo " Ports Status Report"
+  echo " Host : $(hostname)"
+  echo " Date : $(date '+%F %T')"
+  echo "=============================================="
+  echo
+
+  echo "### 1) All TCP ports in LISTEN state (with process)"
+  echo "# -t=TCP  -l=listening  -n=numeric  -p=process (needs sudo)"
+  sudo ss -tlnp
+  echo
+
+  echo "### 2) All ESTABLISHED connections"
+  echo "# Active TCP connections currently open"
+  ss -tnp state established
+  echo
+
+  echo "### 3) Processes listening on ports 80 and 443"
+  echo "# --- Port 80 (HTTP) ---"
+  sudo ss -tlnp | grep -E ':80\b' || echo "No process is listening on port 80"
+  echo "# --- Port 443 (HTTPS) ---"
+  sudo ss -tlnp | grep -E ':443\b' || echo "No process is listening on port 443"
+  echo
+
+  echo "### 4) Same check using lsof (alternative method)"
+  echo "# -nP = no DNS / no port-name lookup, -sTCP:LISTEN = only listening sockets"
+  sudo lsof -nP -iTCP:80 -iTCP:443 -sTCP:LISTEN 2>/dev/null
+} > ports_status.txt 2>&1
+
+cat ports_status.txt
+EOF
+
+chmod +x helpers/gen_ports_status.sh
+sleep 120 | telnet localhost 80
+bash helpers/gen_ports_status.sh
+sed -n '/### 2)/,/### 3)/p' ports_status.txt
+cat ports_status.txt 
+cd ..
+git add -A
+git status 
+git commit -m "fear(scenario-1): add network info, netplan config, connectivity test and port status"
+git commit --amend -m "feat(scenario-1): add network info, netplan config, connectivity test and port status"
+git log --oneline
+ls
+cd scenario_1/helpers/
+ls
+vim gen_ports_status.sh 
+cd ..
+ls
+bash helpers/gen_ports_status.sh 
+sed -n '/### 2)/,/### 3)/p' ports_status.txt
+cd ~/SHAMSI_network_01/scenario_2
+IFACE=ens33
+for i in 1 2 3; do curl -s -o /dev/null -w "local:    %{http_code}\n" http://localhost/; done
+curl -s -o /dev/null -w "neverssl: %{http_code}\n" http://neverssl.com/
+curl -s -o /dev/null -w "example:  %{http_code}\n" http://example.com/
+sudo timeout 30 tcpdump -i $IFACE port 80 -w http_capture.pcap -c 100
+sudo timeout 10 tcpdump -i lo port 80 -w http_local_capture.pcap -c 50
+# همزمان در ترمینال دوم: curl -s http://localhost/ > /dev/null
+sudo timeout 30 tcpdump -i $IFACE port 53 -w dns_capture.pcap -c 50
+for d in github.com google.com wikipedia.org debian.org kernel.org; do nslookup $d > /dev/null; done
+tcpdump -nn -r http_capture.pcap | head -30
+tcpdump -nn -r dns_capture.pcap | head -30
+ls -lh *.pcap
+sudo chown $USER:$USER *.pcap
+sudo resolvectl flush-caches 
+sudo rm -f dns_capture.pcap 
+for d in github.com google.com wikipedia.org debian.org kernel.org; do nslookup $d > /dev/null; done
+cd ..
+cd scenario_2/
+sudo timeout 30 tcpdump -i ens33 port 53 -w dns_capture.pcap -c 50
+sudo chown $USER:$USER *.pcap
+tcpdump -nn -r dns_capture.pcap | head -40
+for i in 1 2 3; do curl -s -o /dev/null http://localhost/; done
+sudo timeout 10 tcpdump -i lo port 80 -w http_local_capture.pcap -c 50
+sudo chown $USER:$USER *.pcap
+cd ~/SHAMSI_network_01/scenario_2
+{   echo "--- http_capture.pcap: packet count ---";   tcpdump -nn -r http_capture.pcap 2>/dev/null | wc -l;   echo "--- dns_capture.pcap: packet count ---";   tcpdump -nn -r dns_capture.pcap 2>/dev/null | wc -l;   echo "--- http_local_capture.pcap: first 12 packets ---";   tcpdump -nn -r http_local_capture.pcap 2>/dev/null | head -12;   echo "--- HTTP requests seen on ens33 (-A) ---";   tcpdump -nn -A -r http_capture.pcap 2>/dev/null | grep -E "^(GET|HTTP/1.1|Host:|Server:)"; } | tee /tmp/stats.txt
+cd ..
+git add -A
+git commit -m "feat(scenario-2): add http, dns and loopback pcap captures"
+cd ~/SHAMSI_network_01
+git rm scenario_1/http_local_capture.pcap
+git commit -m "chore: remove misplaced pcap from scenario_1"
+cd ~/SHAMSI_network_01/scenario_2
+cat > tcpdump_analysis.txt << 'EOF'
+==================================================================
+ tcpdump Traffic Analysis Report - Scenario 2.1
+ Host      : mahan-virtual-machine (Ubuntu 22.04, VMware NAT)
+ Interface : ens33  (192.168.75.138/24)
+ Date      : 2026-12-13
+==================================================================
+
+1. COMMANDS USED
+------------------------------------------------------------------
+# HTTP capture (max 30 seconds OR 100 packets, whichever comes first)
+sudo timeout 30 tcpdump -i ens33 port 80 -w http_capture.pcap -c 100
+
+# DNS capture (max 30 seconds OR 50 packets)
+sudo timeout 30 tcpdump -i ens33 port 53 -w dns_capture.pcap -c 50
+
+# Extra: loopback capture for local nginx traffic
+sudo timeout 10 tcpdump -i lo port 80 -w http_local_capture.pcap -c 50
+
+# Reading the files back
+tcpdump -nn -r http_capture.pcap
+tcpdump -nn -A -r http_capture.pcap
+
+Note on "30 seconds vs -c 100": the exercise mentions both a time limit
+and a packet count. 'timeout 30' enforces the 30-second limit and '-c'
+caps the packet count; the capture stops at whichever is reached first.
+Traffic was generated at the same time with curl (neverssl.com and
+example.com).
+
+2. HTTP CAPTURE (http_capture.pcap) - 24 packets
+------------------------------------------------------------------
+Two complete HTTP conversations were observed on ens33:
+
+ a) neverssl.com  -> 34.223.124.45:80  (client port 36372)
+    Server header : Apache/2.4.68
+    Response      : HTTP/1.1 200 OK (about 3961 bytes of body data)
+
+ b) example.com   -> 104.20.23.154:80  (client port 57074)
+    Server header : cloudflare
+    Response      : HTTP/1.1 200 OK (933 bytes)
+
+Observed TCP lifecycle for each connection:
+  - Three-way handshake: SYN -> SYN-ACK -> ACK
+  - Request : GET / HTTP/1.1  (flags PSH,ACK) - plain text, not encrypted
+  - Response: HTTP/1.1 200 OK
+  - Teardown: FIN/ACK exchanged by both sides
+
+Observations:
+  * HTTP is unencrypted: method, path and the "Host:" header are readable
+    in the capture. This is why HTTPS (port 443) should be used in
+    production.
+  * Client uses random high source ports (36372, 57074) and the server
+    always answers from port 80.
+  * Server response time for neverssl.com was about 6.4 seconds
+    (GET at 09:54:00.97, response at 09:54:07.36); the TCP handshake
+    itself took only about 1 ms, so the delay was on the application
+    side (server/network path), not in the TCP connection setup.
+  * No retransmissions or duplicate ACKs were visible in the capture.
+
+3. DNS CAPTURE (dns_capture.pcap) - 22 packets
+------------------------------------------------------------------
+  - 11 queries + 11 responses
+  - DNS server used: 192.168.75.2 (the VMware NAT gateway), port 53/UDP
+  - Domains queried: github.com, google.com, wikipedia.org, debian.org,
+    kernel.org (each with an A and an AAAA query), plus one automatic
+    query for connectivity-check.ubuntu.com (Ubuntu's connectivity check)
+  - A-record answers: github.com 1 record, google.com 6 records,
+    wikipedia.org 1 record, debian.org 4 records, kernel.org 1 record
+  - AAAA answers had 0 records ("0/0/0"): the response was valid but
+    empty, because this NAT network provides no IPv6 connectivity
+  - Response times: A-record answers took about 120-150 ms (the DNS
+    server had to resolve them recursively); the empty AAAA answers
+    came back in about 1 ms
+  - The "+" after the query ID means the Recursion Desired flag is set:
+    the local resolver asked the upstream server to resolve it fully
+  - Systemd-resolved listens on 127.0.0.53 and forwards the requests to
+    192.168.75.2, which is why the queries appear on ens33 coming from
+    192.168.75.138
+
+4. LOOPBACK CAPTURE (http_local_capture.pcap)
+------------------------------------------------------------------
+Requests to http://localhost never leave the machine, so they appear
+on interface 'lo' (127.0.0.1) and NOT on ens33. The capture shows the
+same TCP pattern (handshake, GET /, 200 OK with 859 bytes = the nginx
+default page, FIN). The 30 packets in the file are 3 curl requests.
+
+5. SUMMARY
+------------------------------------------------------------------
+  - HTTP traffic: 2 connections, both successful (200 OK), no packet loss
+  - DNS traffic : all queries answered by 192.168.75.2, no failures
+  - 0 packets dropped by the kernel in all captures
+  - Files: http_capture.pcap, dns_capture.pcap, http_local_capture.pcap
+==================================================================
+EOF
+
+cat tcpdump_analysis.txt | head -20
+cd ~/SHAMSI_network_01/scenario_2
+echo "== TCP connections (SYN without ACK) =="
+tshark -r http_capture.pcap -Y "tcp.flags.syn==1 && tcp.flags.ack==0" 2>/dev/null | wc -l
+echo "== TCP conversations =="
+tshark -r http_capture.pcap -q -z conv,tcp 2>/dev/null
+echo "== DNS queries =="
+tshark -r dns_capture.pcap -Y "dns.flags.response==0" -T fields -e dns.qry.name -e dns.qry.type 2>/dev/null
+echo "== Retransmissions =="
+tshark -r http_capture.pcap -Y "tcp.analysis.retransmission" 2>/dev/null | wc -l
+echo "== RTT (tcp.analysis.ack_rtt) =="
+tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt" -T fields -e tcp.analysis.ack_rtt 2>/dev/null
+cd ..
+ls scenario_*/*.pcap
+git log --oneline 
+tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt" -T fields -e tcp.analysis.ack_rtt 2>/dev/null   | awk '{s+=$1; n++} END {printf "samples=%d  avg=%.3f ms\n", n, s/n*1000}'
+cd scenario_2/
+ls
+tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt" -T fields -e tcp.analysis.ack_rtt 2>/dev/null   | awk '{s+=$1; n++} END {printf "samples=%d  avg=%.3f ms\n", n, s/n*1000}'
+mkdir -p screenshots
+wireshark http_capture.pcap &
+ls screenshots/
+cat > wireshark_analysis.txt << 'EOF'
+==================================================================
+ Wireshark / tshark Analysis Report - Scenario 2.2
+ Files analysed : http_capture.pcap (24 packets)
+                  dns_capture.pcap  (22 packets)
+ Tools          : Wireshark (GUI) + tshark (CLI, used to get exact numbers)
+ Screenshots    : see ./screenshots/
+==================================================================
+
+Q1. How many TCP connections were established?
+------------------------------------------------------------------
+Answer: 2 TCP connections (both complete: handshake, data, teardown).
+
+Method : display filter  tcp.flags.syn==1 && tcp.flags.ack==0
+         (counts SYN packets without ACK = new connection attempts)
+         Cross-checked with Statistics -> Conversations -> TCP.
+
+  # | Client                 | Server                | Frames | Bytes | Duration
+  1 | 192.168.75.138:36372   | 34.223.124.45:80      |   13   | 5,083 | 7.43 s
+    |                        | (neverssl.com)        |        |       |
+  2 | 192.168.75.138:57074   | 104.20.23.154:80      |   11   | 1,646 | 1.34 s
+    |                        | (example.com)         |        |       |
+
+Total frames = 13 + 11 = 24 (equal to the packets in the capture).
+Screenshot: screenshots/01_tcp_conversations.png
+            screenshots/03_tcp_handshake_http.png
+            screenshots/05_graphical_handshake.png (flow graph)
+
+
+Q2. How many DNS queries were recorded, and for which domains?
+------------------------------------------------------------------
+Answer: 11 DNS queries (and 11 matching responses = 22 packets).
+
+Method : tshark -r dns_capture.pcap -Y "dns.flags.response==0"
+                -T fields -e dns.qry.name -e dns.qry.type
+
+  Domain                          | A (type 1) | AAAA (type 28)
+  --------------------------------+------------+---------------
+  github.com                      |     1      |       1
+  google.com                      |     1      |       1
+  wikipedia.org                   |     1      |       1
+  debian.org                      |     1      |       1
+  kernel.org                      |     1      |       1
+  connectivity-check.ubuntu.com   |     1      |       -
+  --------------------------------+------------+---------------
+  Total                           |     6      |       5   = 11
+
+Notes:
+  * The first 5 domains were generated manually with nslookup.
+  * connectivity-check.ubuntu.com is an automatic background query
+    made by Ubuntu (NetworkManager connectivity check).
+  * All queries went to 192.168.75.2 (VMware NAT DNS) on UDP port 53.
+Screenshot: screenshots/04_dns_queries.png
+
+
+Q3. Is there packet loss? (TCP retransmission check)
+------------------------------------------------------------------
+Answer: NO. 0 retransmissions were found.
+
+Method : display filter  tcp.analysis.retransmission
+         tshark -r http_capture.pcap -Y "tcp.analysis.retransmission" | wc -l
+         -> 0
+Also: tcpdump reported "0 packets dropped by kernel" for all captures,
+and every connection ended cleanly with FIN/ACK.
+Screenshot: screenshots/02_retransmission_filter.png
+
+
+Q4. What is the average response time (RTT)?
+------------------------------------------------------------------
+Answer: average TCP ACK RTT = 0.734 ms (13 samples).
+
+Method : tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt"
+                -T fields -e tcp.analysis.ack_rtt | awk (average)
+
+  Min = 0.023 ms    Max = 6.229 ms    Average = 0.734 ms
+
+Interpretation / honest caveat:
+  This RTT measures the time between a packet and its ACK as seen on
+  this VM. Because VMware NAT answers on behalf of the remote server,
+  the value reflects the VM <-> NAT gateway delay, not the true
+  internet latency to neverssl.com or example.com.
+
+  Application-level response time is much larger: for neverssl.com
+  the HTTP "200 OK" arrived about 6.4 s after the GET request
+  (TCP was fast, the delay was on the server/path side).
+==================================================================
+EOF
+
+head -20 wireshark_analysis.txt 
+cd ..
+git add -A
+git commit -m "feat(scenario-2): add wireshark analysis report and screenshots"
+cd scenario_2/
+cat > port_check.sh << 'EOF'
+#!/usr/bin/env bash
+# ============================================================
+# port_check.sh - Scenario 2.3
+# Tests whether ports 80 (HTTP), 22 (SSH), 3306 (MySQL) are open.
+# Methods: telnet (as requested) + nc -zv (alternative)
+# Usage  : ./port_check.sh [host]      (default: localhost)
+# Output : prints a report and saves it to port_check_report.txt
+# ============================================================
+
+set -u
+
+HOST="${1:-localhost}"
+TIMEOUT=3
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPORT="${SCRIPT_DIR}/port_check_report.txt"
+
+# Format: "port:service"
+PORTS=("80:HTTP (web server)" "22:SSH" "3306:MySQL")
+
+# Check a single port with telnet; returns 0 if open
+check_telnet() {
+    local host="$1" port="$2"
+    # 'sleep 1' keeps stdin open so telnet can finish connecting;
+    # telnet prints "Connected to" only when the TCP handshake succeeds
+    (sleep 1; echo quit) | timeout "$TIMEOUT" telnet "$host" "$port" 2>&1 | grep -q "Connected to"
+}
+
+# Check a single port with netcat; returns 0 if open
+check_nc() {
+    nc -z -w "$TIMEOUT" "$1" "$2" >/dev/null 2>&1
+}
+
+# Print to screen AND append to report
+log() { echo "$*" | tee -a "$REPORT"; }
+
+: > "$REPORT"
+log "=============================================="
+log " Port Check Report"
+log " Target : ${HOST}"
+log " Date   : $(date '+%F %T')"
+log "=============================================="
+log ""
+log "$(printf '%-6s %-22s %-10s %-10s' PORT SERVICE TELNET NETCAT)"
+log "--------------------------------------------------"
+
+open_count=0
+for entry in "${PORTS[@]}"; do
+    port="${entry%%:*}"
+    service="${entry#*:}"
+
+    if check_telnet "$HOST" "$port"; then t="OPEN"; else t="CLOSED"; fi
+    if check_nc "$HOST" "$port";     then n="OPEN"; else n="CLOSED"; fi
+    [[ "$t" == "OPEN" ]] && open_count=$((open_count + 1))
+
+    log "$(printf '%-6s %-22s %-10s %-10s' "$port" "$service" "$t" "$n")"
+done
+
+log ""
+log "Summary: ${open_count} of ${#PORTS[@]} ports are open on ${HOST}."
+log ""
+log "Notes:"
+log " - Port 80 open   : nginx is running and accepting connections."
+log " - Port 22 closed : no SSH server installed/running (openssh-server)."
+log " - Port 3306 closed: MySQL/MariaDB is not installed on this host."
+log " - Testing 'localhost' checks the service itself; testing from"
+log "   another machine would also verify firewall/network reachability."
+EOF
+
+chmod +x port_check.sh
+./port_check.sh
+git log --oneline 
+cd ~/SHAMSI_network_01/scenario_2
+bash -n port_check.sh && echo "SYNTAX OK"
+grep -n "telnet\|check_" port_check.sh
+sudo apt install -y openssh-server
+sudo systemctl start ssh
+./port_check.sh        # حالا باید 22 هم OPEN باشه
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-2): add port_check script and report"
+git log --oneline
+ip -s link show ens33 | head -8      # L1/L2
+ip neigh show                        # L2 (ARP)
+ping -c 2 192.168.75.2               # L3
+ss -tlnp | grep ':80'                # L4
+curl -sI http://localhost | head -3  # L7
+log "Notes:"
+log " - Status is determined live by attempting a TCP connection."
+log " - OPEN   = a service accepted the connection on that port."
+log " - CLOSED = connection refused or timed out (no service listening,"
+log "            or blocked by a firewall)."
+log " - Testing 'localhost' checks the service itself; testing from"
+log "   another machine would also verify firewall/network reachability."
+cd ~/SHAMSI_network_01/scenario_2
+./port_check.sh
+cat > osi_troubleshooting.md << 'EOF'
+# OSI Model & Troubleshooting - Scenario 2.4
+
+**Scenario:** "A user cannot access the website."
+All example outputs below come from a real run on Ubuntu 22.04
+(interface `ens33`, IP `192.168.75.138/24`, gateway/DNS `192.168.75.2`).
+
+---
+
+## 1. The 7 OSI Layers (short summary)
+
+| # | Layer | What it does | Example |
+|---|-------|--------------|---------|
+| 7 | **Application** | Interface to network services used by apps/users | HTTP, DNS, SSH, FTP |
+| 6 | **Presentation** | Data format, encryption, compression | TLS/SSL, JSON, UTF-8 |
+| 5 | **Session** | Opens, maintains and closes sessions between hosts | NetBIOS, RPC, TLS session |
+| 4 | **Transport** | End-to-end delivery, ports, reliability | TCP, UDP |
+| 3 | **Network** | Logical addressing and routing between networks | IP, ICMP, routers |
+| 2 | **Data Link** | Frames, MAC addressing, delivery inside one LAN | Ethernet, ARP, switches |
+| 1 | **Physical** | Bits on the medium: cables, signals, NICs | Cable, Wi-Fi, link LED |
+
+---
+
+## 2. Step-by-step troubleshooting (Layer 1 -> Layer 7)
+
+Rule: **work bottom-up**. If a lower layer is broken, everything above it fails,
+so there is no point debugging HTTP when the cable is unplugged.
+
+### Layer 1 - Physical
+**Check:** Is the cable/Wi-Fi connected? Is the NIC UP? Any link LED? (In a VM: is the
+virtual adapter connected in VMware settings?)
+
+```bash
+ip link show ens33          # look for "state UP" and LOWER_UP
+ethtool ens33               # speed, duplex, "Link detected: yes"
+```
+Healthy result seen: `ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> ... state UP`
+
+### Layer 2 - Data Link
+**Check:** Does the NIC have a MAC? Are there errors/drops? Can we resolve the
+gateway's MAC via ARP? Switch port / VLAN problems?
+
+```bash
+ip -s link show ens33       # RX/TX errors and dropped counters
+ip neigh show               # ARP table (IP -> MAC)
+arp -n                      # same, classic tool
+```
+Healthy result seen: RX/TX `errors 0, dropped 0`, and
+`192.168.75.2 dev ens33 lladdr 00:50:56:e7:01:b4` (gateway MAC known).
+If the entry is `FAILED` or `INCOMPLETE`, the gateway is unreachable at L2.
+
+### Layer 3 - Network
+**Check:** Does the machine have a valid IP, subnet and default gateway? Can it reach
+the gateway and an external IP? Is a route missing?
+
+```bash
+ip addr show ens33          # IP and netmask (192.168.75.138/24)
+ip route                    # default via 192.168.75.2
+ping -c 2 192.168.75.2      # gateway reachable?
+ping -c 2 8.8.8.8           # internet reachable by IP (no DNS needed)
+traceroute 8.8.8.8          # where does the path break?
+```
+Healthy result seen: `2 packets transmitted, 2 received, 0% packet loss`,
+avg RTT 0.664 ms.
+Tip: if `ping 8.8.8.8` works but `ping google.com` fails, the problem is DNS (L7), not L3.
+
+### Layer 4 - Transport
+**Check:** Is the web server listening on port 80/443? Is a firewall blocking the
+port? Is the connection established?
+
+```bash
+ss -tlnp | grep ':80'       # is anything listening?
+nc -zv <server-ip> 80       # can we open a TCP connection?
+telnet <server-ip> 80       # same test with telnet
+sudo ufw status             # firewall rules
+sudo iptables -L -n         # low-level firewall rules
+```
+Healthy result seen: `LISTEN 0 511 0.0.0.0:80`.
+"Connection refused" = nothing listening; "timed out" = firewall dropping packets.
+
+### Layer 5 - Session
+**Check:** Do sessions get established and kept alive? Too many stuck or half-open
+connections? Session timeouts or resets?
+
+```bash
+ss -tan state established   # active sessions
+ss -s                       # summary: established / time-wait / orphaned
+```
+
+### Layer 6 - Presentation
+**Check:** Is TLS/SSL working? Expired or invalid certificate? Wrong protocol
+version or cipher? Wrong character encoding?
+
+```bash
+openssl s_client -connect <server>:443 -servername <server>   # TLS handshake and certificate
+curl -vI https://<server>   # shows TLS negotiation and certificate errors
+curl -sI http://localhost | grep -i content-type   # content type / encoding
+```
+
+### Layer 7 - Application
+**Check:** Does DNS resolve the website name? Does the web server answer with the
+right HTTP status? Is the app/nginx running? Errors in logs?
+
+```bash
+nslookup example.com                     # or: dig example.com
+curl -I http://localhost                 # HTTP status code
+systemctl status nginx --no-pager        # is the service running?
+sudo tail -n 20 /var/log/nginx/error.log # application errors
+```
+Healthy result seen: `HTTP/1.1 200 OK`, `Server: nginx/1.18.0 (Ubuntu)`.
+Common codes: 200 OK, 403 Forbidden, 404 Not Found, 502 Bad Gateway, 503 Unavailable.
+
+---
+
+## 3. Quick summary table (one tool per layer)
+
+| Layer | Main question | Main tool/command |
+|-------|---------------|-------------------|
+| 1 Physical | Is the link up? | `ip link`, `ethtool` |
+| 2 Data Link | Does ARP work? Any errors? | `ip neigh`, `ip -s link` |
+| 3 Network | Is IP/route OK? Reachable? | `ping`, `ip route`, `traceroute` |
+| 4 Transport | Is the port open? | `ss -tlnp`, `nc -zv`, `telnet` |
+| 5 Session | Are sessions healthy? | `ss -tan`, `ss -s` |
+| 6 Presentation | Is TLS/cert OK? | `openssl s_client`, `curl -v` |
+| 7 Application | Does DNS/HTTP work? | `nslookup`, `curl -I`, `systemctl` |
+
+## 4. Decision flow for this scenario
+
+1. Link down? -> fix cable / VM adapter (L1)
+2. Gateway MAC missing? -> check switch/VLAN (L2)
+3. Cannot ping gateway or 8.8.8.8? -> fix IP / route (L3)
+4. Ping works but port 80 closed/blocked? -> start service / fix firewall (L4)
+5. HTTPS certificate error? -> renew/fix certificate (L6)
+6. Port open but wrong response or name not resolving? -> fix DNS / web app (L7)
+EOF
+
+cat osi_troubleshooting.md | head -30
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-2): add OSI troubleshooting guide; refine port_check notes"
+git log --oneline
+git log --oneline 
+cd ~/SHAMSI_network_01/scenario_2
+sed -i '/^log "Notes:"/,$d' port_check.sh
+tail -5 port_check.sh
+cat >> port_check.sh << 'EOF'
+log "Notes:"
+log " - Status is determined live by attempting a TCP connection."
+log " - OPEN   = a service accepted the connection on that port."
+log " - CLOSED = connection refused or timed out (no service listening,"
+log "            or blocked by a firewall)."
+log " - Testing 'localhost' checks the service itself; testing from"
+log "   another machine would also verify firewall/network reachability."
+EOF
+
+bash -n port_check.sh && echo "SYNTAX OK"
+./port_check.sh
+rm osi_troubleshooting.md
+vim osi_troubleshooting.md
+wc -l osi_troubleshooting.md        # باید حدود 120 خط باشه
+grep -c "^### Layer" osi_troubleshooting.md   # باید 7 باشه
+tail -8 osi_troubleshooting.md      # باید به Decision flow ختم بشه
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "fix(scenario-2): repair osi_troubleshooting.md and make port_check notes dynamic"
+git log --oneline | head -3
+ls
+cd scenario_2/
+ls
+cd ..
+ls
+cd scenario_3
+vim setup_firewall.sh
+ls
+chmod +x setup_firewall.sh 
+bash -n setup_firewall.sh && echo "ok"
+sudo ALLOWED_SSH_NET=192.168.75.0/24 ./setup_firewall.sh 
+curl -sI http://localhost |head -1
+./../scenario_2/port_check.sh |sed -n '8,12p'
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-3): add UFW firewall setup script and active rules"
+cd ..
+ls
+cd SHAMSI_network_01/
+ls
+cd scenario_3
+vim monitor_suspicious.sh
+chmod +x monitor_suspicious.sh
+bash -n monitor_suspicious.sh && echo "SYNTAX OK"
+sudo ./monitor_suspicious.sh
+for i in 1 2 3; do ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no fakeuser@localhost; done
+./monitor_suspicious.sh 
+sudo chown $USER:$USER security_report.txt firewall_rules.txt
+for i in 1 2 3; do   ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password       -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 fakeuser@localhost; done
+sudo grep "Failed password" /var/log/auth.log | tail -3
+sudo ./monitor_suspicious.sh
+sudo THRESHOLD=0 ./monitor_suspicious.sh | sed -n '/1) Remote/,/2) Failed/p'
+./setup_firewall.sh 
+sudo ./setup_firewall.sh 
+curl -s http://neverssl.com > /dev/null &
+sleep 3 | nc example.com 80
+sed -i 's|grep "Failed password" "\$AUTH_LOG"|grep "sshd.*Failed password" "$AUTH_LOG"|' monitor_suspicious.sh
+sed -i 's|grep "Failed password"$|grep "sshd.*Failed password"|' monitor_suspicious.sh
+grep -n "Failed password" monitor_suspicious.sh
+sed -i '/^    # ---- 3) Remote IPs on ports > 1000 ----/,/^    echo "=============== END OF REPORT/c\
+    # ---- 3) Remote IPs on ports > 1000 ----\
+    section "3) Remote IPs connected to non-standard ports (> 1000)"\
+    echo "# Established connections where the REMOTE port is > 1000"\
+    echo "# COUNT  REMOTE_IP:PORT"\
+    ss -ntH state established | awk '"'"'{ip=$4; sub(":[0-9]+$","",ip); n=split($4,a,":"); if (a[n]+0>1000) print $4}'"'"' | sort | uniq -c | sort -rn\
+    echo\
+    echo "# Established connections where the LOCAL port is > 1000 (client side), by remote IP"\
+    ss -ntH state established | awk '"'"'{n=split($3,l,":"); if (l[n]+0>1000) {r=$4; sub(":[0-9]+$","",r); print r}}'"'"' | sort | uniq -c | sort -rn\
+    echo\
+    echo "# Local listening ports > 1000 (services exposed on this host)"\
+    ss -tlnH | awk '"'"'{n=split($4,a,":"); if (a[n]+0 > 1000) print $4}'"'"' | sort -u\
+\
+    echo\
+    echo "=============== END OF REPORT ==============="' monitor_suspicious.sh
+vim monitor_suspicious.sh 
+sudo chown $USER:$USER *.txt
+bash -n monitor_suspicious.sh && echo "SYNTAX OK"
+sudo ./monitor_suspicious.sh | sed -n '/2) Failed/,$p'
+sleep 40 | nc example.com 80
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-3): add suspicious traffic monitor and security report"
+git log --oneline | head -3
+cd ~/SHAMSI_network_01/scenario_4
+# قبل از تغییر: backup و وضعیت فعلی
+sudo cp /etc/hosts /tmp/hosts.backup
+resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
+# 1) اضافه کردن رکوردها به /etc/hosts
+sudo tee -a /etc/hosts > /dev/null << 'EOF'
+
+# --- Scenario 4.1 internal DNS records ---
+192.168.1.10  app.local
+192.168.1.11  db.local
+192.168.1.12  cache.local
+EOF
+
+tail -5 /etc/hosts
+# 2) تغییر DNS به 1.1.1.1 (موقتی، روی ens33)
+sudo resolvectl dns ens33 1.1.1.1
+resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
+# 3) تست‌ها
+getent hosts app.local db.local cache.local
+ping -c 2 -W 2 app.local
+nslookup google.com
+sudo resolvectl flush-caches
+sudo timeout 8 tcpdump -nn -i ens33 port 53 -c 4 &
+sleep 1; nslookup google.com > /dev/null; wait
+vim dns_config.txt
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-4): add DNS config (hosts records, 1.1.1.1) and test report"
+cd ~/SHAMSI_network_01/scenario_4
+echo "=== ip route ==="; ip route
+echo "=== route -n ==="; route -n
+echo "=== traceroute ==="; traceroute -n 8.8.8.8
+echo "=== mtr report ==="; mtr -n -r -c 5 8.8.8.8
+traceroute -I -n 8.8.8.8
+sudo ufw disable 
+traceroute -I -n 8.8.8.8
+sudo ufw
+sudo ufw enable 
+cd ~/SHAMSI_network_01/scenario_4
+{ echo "=== 1) Routing table: ip route ==="; ip route; echo; echo "=== 1b) Routing table: route -n ==="; route -n; echo; echo "=== 2) traceroute -n 8.8.8.8 (UDP, default) ==="; traceroute -n -m 5 8.8.8.8; echo; echo "=== 3) mtr report (5 cycles) ==="; mtr -n -r -c 5 8.8.8.8; } > /tmp/routing_raw.txt 2>&1
+wc -l /tmp/routing_raw.txt
+vim routing_analysis.txt
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-4): add routing analysis"
+cd ~/SHAMSI_network_01/scenario_4
+grep -n "traceroute -I" routing_analysis.txt
+vim routing_analysis.txt 
+{ echo; echo "=================== RAW OUTPUT ==================="; cat /tmp/routing_raw.txt; } >> routing_analysis.txt
+tail -30 routing_analysis.txt
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "docs(scenario-4): correct traceroute -I note and append raw output"
+cd ~/SHAMSI_network_01/scenario_4
+vim network_topology.txt
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-4): add network topology"
+git log --oneline | head -3
+grep -n "UFW" routing_analysis.txt
+cd ~/SHAMSI_network_01/scenario_4
+grep -n "UFW" routing_analysis.txt
+grep -c "RAW OUTPUT" routing_analysis.txt
+cd ~/SHAMSI_network_01/scenario_5
+{ echo "=== netstat -tuln ==="; netstat -tuln; echo; echo "=== ss -tuln ==="; ss -tuln; echo; echo "=== active TCP connections ==="; ss -tn; echo; echo "=== UDP sockets (all) ==="; ss -uan; } > /tmp/proto_raw.txt 2>&1
+cat /tmp/proto_raw.txt
+vim tcp_vs_udp.md
+sudo ss -ulnp | grep -E '34377|54693'
+cd ~/SHAMSI_network_01/scenario_5
+cp /tmp/proto_raw.txt protocols_in_use.txt
+grep -c "^|" tcp_vs_udp.md        # جدول‌ها: باید حدود 15 خط
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-5): add TCP vs UDP explanation with real protocol evidence"
+cd ~/SHAMSI_network_01/scenario_5
+vim network_performance.sh
+chmod +x network_performance.sh
+bash -n network_performance.sh && echo "SYNTAX OK"
+./network_performance.sh
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "feat(scenario-5): add network performance script and report"
+git log --oneline | head -3
+cd ~/SHAMSI_network_01
+history -a
+cp ~/installed_packages.txt ~/SHAMSI_network_01/
+vim README.md
+cd ~/SHAMSI_network_01
+tree -L 2
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "docs: add README, installed packages and commands history"
+git log --oneline | head -3
+cd ~/SHAMSI_network_01
+sudo resolvectl revert ens33          # DNS دوباره به 192.168.75.2
+sudo cp /tmp/hosts.backup /etc/hosts  # حذف رکوردهای app.local و ...
+sudo ufw status                        # فایروال فعال است؛ SSH فقط از 192.168.1.0/24 باز است
+git add -A
+cd ~/SHAMSI_network_01/
+git config user.name "mahanshamsi2000"
+git config user.name
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "fix: remove personal email from commands history"
+git status --short          # باید خالی باشه
+git rebase -r --root --exec 'git commit --amend --no-edit --reset-author'
+git log --format='%h %ae %s'
+git log --format='%ae %ce' | sort -u
+cd ~
+zip -r SHAMSI_network_01.zip SHAMSI_network_01/ -x "SHAMSI_network_01/.git/*"
+unzip -l SHAMSI_network_01.zip | tail -5
+cd ~/SHAMSI_network_01
+git remote add origin https://github.com/mahanshamsi2000/devops-network-exercise-01.git
+git push -u origin main
+ping -c 2 8.8.8.8              # اینترنت (L3) سالمه؟
+ping -c 2 github.com           # DNS کار می‌کنه؟
+resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
+cat /etc/hosts | tail -5       # رکوردهای app.local برگشتن؟
+sudo systemctl restart systemd-resolved
+sudo resolvectl flush-caches
+resolvectl status ens33 | grep -E "DNS Servers|Current DNS"
+nslookup github.com
+sudo nmcli device reapply ens33
+# یا
+sudo nmcli connection down "Wired connection 1"; sudo nmcli connection up "Wired connection 1"
+sudo resolvectl dns ens33 192.168.75.2 8.8.8.8
+nslookup github.com
+git push -u origin main
+sudo apt install -y gh
+gh auth login
+git push -u origin main
+cd ~/SHAMSI_network_01/scenario_5
+sed -i 's/DNS over UDP\.\./DNS over UDP./' tcp_vs_udp.md
+sed -i 's/ephemeral UDP sockets of system services/UDP sockets owned by avahi-daemon (mDNS service)/' tcp_vs_udp.md
+tail -8 tcp_vs_udp.md
+vim /tmp/diagram.txt
+cd ~/SHAMSI_network_01/scenario_4
+S=$(grep -n "^2. ASCII diagram" network_topology.txt | cut -d: -f1)
+E=$(grep -n "^Simplified view" network_topology.txt | cut -d: -f1)
+echo "S=$S E=$E"
+sed -i "$((S+2)),$((E-1))d" network_topology.txt
+sed -i "$((S+1))r /tmp/diagram.txt" network_topology.txt
+sed -n "$((S-1)),$((S+24))p" network_topology.txt
+cd ~/SHAMSI_network_01
+vim README.md
+cd ~/SHAMSI_network_01
+history -a
+cd ~/SHAMSI_network_01
+git add -A
+git commit -m "docs: polish README, topology diagram, tcp_vs_udp and commands history"
+git push
+cd ~
+rm -f MAHANSHAMSI_network_01.zip
+zip -r MAHANSHAMSI_network_01.zip SHAMSI_network_01/ -x "SHAMSI_network_01/.git/*"
+unzip -l MAHANSHAMSI_network_01.zip | tail -3
+git push
+unzip -p ~/MAHANSHAMSI_network_01.zip SHAMSI_network_01/README.md | grep -c "How to run"
+sudo systemctl disable --now ssh       # اگه SSH لازم نیست
+sudo ufw status                        # فایروال فعاله و SSH فقط از 192.168.1.0/24 باز است
+cd ~/SHAMSI_network_01
+history -a
