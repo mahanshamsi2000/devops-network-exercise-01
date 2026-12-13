@@ -49,6 +49,6 @@ sudo ./scenario_3/monitor_suspicious.sh        # THRESHOLD=1 for testing
    so RTT, `ping app.local` and `mtr` results do not reflect real internet paths.
 5. **Traceroute:** only hop 1 is visible; `traceroute -I` fails with
    "No route to host", also with UFW disabled.
-7. **Performance test (5.2)** ran on loopback (single machine), so it measures
+6. **Performance test (5.2)** ran on loopback (single machine), so it measures
    the host, not a real network link.
-8. **DNS (4.1)** was changed temporarily with `resolvectl` and reverted afterwards..
+7. **DNS (4.1)** was changed temporarily with `resolvectl` and reverted afterwards..
