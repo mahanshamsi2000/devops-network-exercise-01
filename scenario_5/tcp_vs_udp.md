@@ -36,7 +36,7 @@ Evidence from my VM (full raw output in `protocols_in_use.txt`):
 - 53/udp   - systemd-resolved DNS stub (127.0.0.53)
 - 5353/udp - mDNS (local name discovery)
 - 68/udp   - DHCP client, talking to the DHCP server 192.168.75.254:67
-- two random high ports (34377, 54693) - ephemeral UDP sockets of system services
+- two random high ports (34377, 54693) - UDP sockets owned by avahi-daemon (mDNS service)
 
 **Observation:** there were no active (ESTABLISHED) TCP connections at that
 moment, but a UDP "connection" to the DHCP server was visible. Services that
@@ -44,4 +44,4 @@ need reliability (web, SSH) listen on TCP, while lightweight request/response
 services (DNS, DHCP, mDNS) use UDP.
 
 Commands: `netstat -tuln` (t=TCP, u=UDP, l=listening, n=numeric) and `ss -tuln`.
-Earlier captures (scenario 2) also showed HTTP over TCP and DNS over UDP..
+Earlier captures (scenario 2) also showed HTTP over TCP and DNS over UDP.
