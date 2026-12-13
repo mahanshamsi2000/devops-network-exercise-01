@@ -1,7 +1,7 @@
 ==============================================
  Port Check Report
  Target : localhost
- Date   : 2026-12-13 10:29:24
+ Date   : 2026-12-13 11:15:12
 ==============================================
 
 PORT   SERVICE                TELNET     NETCAT    
@@ -13,8 +13,9 @@ PORT   SERVICE                TELNET     NETCAT
 Summary: 2 of 3 ports are open on localhost.
 
 Notes:
- - Port 80 open   : nginx is running and accepting connections.
- - Port 22 closed : no SSH server installed/running (openssh-server).
- - Port 3306 closed: MySQL/MariaDB is not installed on this host.
+ - Status is determined live by attempting a TCP connection.
+ - OPEN   = a service accepted the connection on that port.
+ - CLOSED = connection refused or timed out (no service listening,
+            or blocked by a firewall).
  - Testing 'localhost' checks the service itself; testing from
    another machine would also verify firewall/network reachability.
