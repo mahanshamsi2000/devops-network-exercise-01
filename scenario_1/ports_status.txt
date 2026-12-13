@@ -1,7 +1,7 @@
 ==============================================
  Ports Status Report
  Host : mahan-virtual-machine
- Date : 2026-12-13 09:30:49
+ Date : 2026-12-13 09:51:40
 ==============================================
 
 ### 1) All TCP ports in LISTEN state (with process)
@@ -15,9 +15,9 @@ LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=10
 
 ### 2) All ESTABLISHED connections
 # Active TCP connections currently open
-Recv-Q Send-Q Local Address:Port  Peer Address:Port Process                          
-0      0          127.0.0.1:54242    127.0.0.1:80    users:(("telnet",pid=6086,fd=3))
-0      0          127.0.0.1:80       127.0.0.1:54242                                 
+Recv-Q Send-Q Local Address:Port  Peer Address:Port Process                         
+0      0          127.0.0.1:80       127.0.0.1:46910 users:(("nginx",pid=1076,fd=8))
+0      0          127.0.0.1:46910    127.0.0.1:80    users:(("telnet",pid=6327,fd=3))
 
 ### 3) Processes listening on ports 80 and 443
 # --- Port 80 (HTTP) ---

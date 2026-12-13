@@ -19,7 +19,7 @@
 
   echo "### 2) All ESTABLISHED connections"
   echo "# Active TCP connections currently open"
-  ss -tnp state established
+  sudo ss -tnp state established
   echo
 
   echo "### 3) Processes listening on ports 80 and 443"
