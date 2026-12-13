@@ -1,0 +1,39 @@
+Network Performance Report
+Host   : mahan-virtual-machine
+Target : 127.0.0.1
+Date   : 2026-12-13 11:57:34
+
+==============================================
+ 1) Bandwidth - iperf3 TCP (5s)
+==============================================
+[  5]   3.00-4.00   sec  3.60 GBytes  30.9 Gbits/sec    0   4.00 MBytes       
+[  5]   4.00-5.00   sec  3.43 GBytes  29.4 Gbits/sec    0   4.00 MBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-5.00   sec  17.9 GBytes  30.7 Gbits/sec    0             sender
+[  5]   0.00-5.04   sec  17.9 GBytes  30.5 Gbits/sec                  receiver
+
+iperf Done.
+
+==============================================
+ 2) Latency and packet loss - ping (10 packets)
+==============================================
+
+--- 127.0.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 1860ms
+rtt min/avg/max/mdev = 0.031/0.356/3.255/0.966 ms
+# mdev in the rtt line = standard deviation of latency (jitter estimate)
+
+==============================================
+ 3) Jitter and packet loss - iperf3 UDP (5s, 100 Mbit/s)
+==============================================
+[  5]   4.00-5.00   sec  11.9 MBytes   100 Mbits/sec  382  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-5.00   sec  59.6 MBytes   100 Mbits/sec  0.000 ms  0/1908 (0%)  sender
+[  5]   0.00-5.04   sec  59.6 MBytes  99.3 Mbits/sec  0.005 ms  0/1908 (0%)  receiver
+
+iperf Done.
+# Jitter (ms) and Lost/Total datagrams are in the receiver summary line
+
+=============== END OF REPORT ===============
