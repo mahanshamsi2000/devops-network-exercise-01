@@ -51,4 +51,4 @@ sudo ./scenario_3/monitor_suspicious.sh        # THRESHOLD=1 for testing
    "No route to host", also with UFW disabled.
 6. **Performance test (5.2)** ran on loopback (single machine), so it measures
    the host, not a real network link.
-7. **DNS (4.1)** was changed temporarily with `resolvectl` and reverted afterwards..
+7. **DNS (4.1)** was changed temporarily with `resolvectl` and reverted afterwards.
