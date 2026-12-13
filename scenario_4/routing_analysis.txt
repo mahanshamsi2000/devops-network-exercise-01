@@ -43,8 +43,11 @@ Commands: traceroute -n 8.8.8.8   /   mtr -n -r -c 5 8.8.8.8
 - mtr shows 8.8.8.8 at hop 2 with 0.6 ms. A real internet path would take
   many hops and tens of ms, so the NAT answers on behalf of the destination.
   The real latency to 8.8.8.8 is therefore not measurable from this VM.
-- traceroute -I (ICMP mode) failed with "send: No route to host". The UFW
-  firewall enabled in scenario 3 was a possible cause (not verified).
+- traceroute -I (ICMP mode) failed with "send: No route to host". I tested
+  it with the UFW firewall disabled as well and got the same error, so UFW
+  is NOT the cause (firewall was re-enabled afterwards). The error most
+  likely comes from the VMware NAT virtual network, which does not handle
+  these probes; this was not investigated further.
 - On a physical or bridged network traceroute would list every router.
 
 4. What is a router?
@@ -55,3 +58,32 @@ up in its routing table and sends the packet to the best next hop. In this
 lab, 192.168.75.2 is the router: it is the default gateway between the VM and
 the internet.
 ==================================================================
+
+=================== RAW OUTPUT ===================
+=== 1) Routing table: ip route ===
+default via 192.168.75.2 dev ens33 proto dhcp metric 100 
+169.254.0.0/16 dev ens33 scope link metric 1000 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+192.168.75.0/24 dev ens33 proto kernel scope link src 192.168.75.138 metric 100 
+
+=== 1b) Routing table: route -n ===
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         192.168.75.2    0.0.0.0         UG    100    0        0 ens33
+169.254.0.0     0.0.0.0         255.255.0.0     U     1000   0        0 ens33
+172.17.0.0      0.0.0.0         255.255.0.0     U     0      0        0 docker0
+192.168.75.0    0.0.0.0         255.255.255.0   U     100    0        0 ens33
+
+=== 2) traceroute -n 8.8.8.8 (UDP, default) ===
+traceroute to 8.8.8.8 (8.8.8.8), 5 hops max, 60 byte packets
+ 1  192.168.75.2  4.779 ms  4.208 ms  0.280 ms
+ 2  * * *
+ 3  * * *
+ 4  * * *
+ 5  * * *
+
+=== 3) mtr report (5 cycles) ===
+Start: 2026-12-13T11:46:53-0500
+HOST: mahan-virtual-machine       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 192.168.75.2               0.0%     5    0.4   3.4   0.3  14.0   6.0
+  2.|-- 8.8.8.8                    0.0%     5    0.6   1.1   0.4   2.8   1.0
