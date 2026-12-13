@@ -1,0 +1,45 @@
+Connectivity Report
+Host : mahan-virtual-machine
+Date : 2026-12-13 09:21:20
+
+==============================================
+ Ping test: 8.8.8.8 (5 packets)
+==============================================
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=0.784 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=0.839 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=128 time=0.836 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=128 time=0.391 ms
+64 bytes from 8.8.8.8: icmp_seq=5 ttl=128 time=0.551 ms
+
+--- 8.8.8.8 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4080ms
+rtt min/avg/max/mdev = 0.391/0.680/0.839/0.179 ms
+RESULT: PASS - 8.8.8.8 is reachable
+
+==============================================
+ Ping test: google.com (5 packets)
+==============================================
+PING google.com (142.251.110.101) 56(84) bytes of data.
+64 bytes from bz-in-f101.1e100.net (142.251.110.101): icmp_seq=1 ttl=128 time=27.0 ms
+64 bytes from bz-in-f101.1e100.net (142.251.110.101): icmp_seq=2 ttl=128 time=1.67 ms
+64 bytes from bz-in-f101.1e100.net (142.251.110.101): icmp_seq=3 ttl=128 time=0.479 ms
+64 bytes from bz-in-f101.1e100.net (142.251.110.101): icmp_seq=4 ttl=128 time=0.396 ms
+64 bytes from bz-in-f101.1e100.net (142.251.110.101): icmp_seq=5 ttl=128 time=0.474 ms
+
+--- google.com ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4086ms
+rtt min/avg/max/mdev = 0.396/6.011/27.039/10.524 ms
+RESULT: PASS - google.com is reachable
+
+==============================================
+ DNS resolution test: github.com
+==============================================
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	github.com
+Address: 140.82.121.3
+
+RESULT: PASS - github.com resolved

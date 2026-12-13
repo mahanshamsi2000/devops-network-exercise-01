@@ -1,0 +1,49 @@
+==============================================
+ Ports Status Report
+ Host : mahan-virtual-machine
+ Date : 2026-12-13 09:30:49
+==============================================
+
+### 1) All TCP ports in LISTEN state (with process)
+# -t=TCP  -l=listening  -n=numeric  -p=process (needs sudo)
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                                                                                                                                                                                         
+LISTEN 0      128        127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=992,fd=7))                                                                                                                                                                                                 
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=682,fd=14))                                                                                                                                                                                      
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=1076,fd=6),("nginx",pid=1075,fd=6),("nginx",pid=1074,fd=6),("nginx",pid=1072,fd=6),("nginx",pid=1071,fd=6),("nginx",pid=1070,fd=6),("nginx",pid=1069,fd=6),("nginx",pid=1067,fd=6),("nginx",pid=1065,fd=6))
+LISTEN 0      128            [::1]:631          [::]:*    users:(("cupsd",pid=992,fd=6))                                                                                                                                                                                                 
+LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=1076,fd=7),("nginx",pid=1075,fd=7),("nginx",pid=1074,fd=7),("nginx",pid=1072,fd=7),("nginx",pid=1071,fd=7),("nginx",pid=1070,fd=7),("nginx",pid=1069,fd=7),("nginx",pid=1067,fd=7),("nginx",pid=1065,fd=7))
+
+### 2) All ESTABLISHED connections
+# Active TCP connections currently open
+Recv-Q Send-Q Local Address:Port  Peer Address:Port Process                          
+0      0          127.0.0.1:54242    127.0.0.1:80    users:(("telnet",pid=6086,fd=3))
+0      0          127.0.0.1:80       127.0.0.1:54242                                 
+
+### 3) Processes listening on ports 80 and 443
+# --- Port 80 (HTTP) ---
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=1076,fd=6),("nginx",pid=1075,fd=6),("nginx",pid=1074,fd=6),("nginx",pid=1072,fd=6),("nginx",pid=1071,fd=6),("nginx",pid=1070,fd=6),("nginx",pid=1069,fd=6),("nginx",pid=1067,fd=6),("nginx",pid=1065,fd=6))
+LISTEN 0      511             [::]:80           [::]:*    users:(("nginx",pid=1076,fd=7),("nginx",pid=1075,fd=7),("nginx",pid=1074,fd=7),("nginx",pid=1072,fd=7),("nginx",pid=1071,fd=7),("nginx",pid=1070,fd=7),("nginx",pid=1069,fd=7),("nginx",pid=1067,fd=7),("nginx",pid=1065,fd=7))
+# --- Port 443 (HTTPS) ---
+No process is listening on port 443
+
+### 4) Same check using lsof (alternative method)
+# -nP = no DNS / no port-name lookup, -sTCP:LISTEN = only listening sockets
+COMMAND  PID     USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+nginx   1065     root    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1065     root    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)
+nginx   1067 www-data    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1067 www-data    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)
+nginx   1069 www-data    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1069 www-data    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)
+nginx   1070 www-data    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1070 www-data    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)
+nginx   1071 www-data    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1071 www-data    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)
+nginx   1072 www-data    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1072 www-data    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)
+nginx   1074 www-data    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1074 www-data    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)
+nginx   1075 www-data    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1075 www-data    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)
+nginx   1076 www-data    6u  IPv4  26095      0t0  TCP *:80 (LISTEN)
+nginx   1076 www-data    7u  IPv6  26096      0t0  TCP *:80 (LISTEN)

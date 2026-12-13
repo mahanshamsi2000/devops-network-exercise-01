@@ -1,0 +1,6 @@
+Netplan validation - 2026-12-13 09:17:46
+Real subnet of this VM : 192.168.75.0/24 (VMware NAT)
+File requires subnet   : 192.168.1.0/24
+Decision: validated with 'netplan generate --root-dir', NOT applied,
+          because applying would cut the VM's internet access.
+Result: SYNTAX OK

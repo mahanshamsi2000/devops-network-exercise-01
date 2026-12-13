@@ -1,0 +1,83 @@
+==============================================
+ Network Information Report
+ Host : mahan-virtual-machine
+ Date : 2026-12-13 09:04:48
+==============================================
+
+### 1) All network interfaces (ip link show)
+# Lists every interface with its state (UP/DOWN) and MAC address
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 00:0c:29:fe:0a:6c brd ff:ff:ff:ff:ff:ff
+    altname enp2s1
+3: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default 
+    link/ether 4e:5c:70:86:32:c4 brd ff:ff:ff:ff:ff:ff
+
+### 2) Interfaces - brief view (ip -br addr)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.75.138/24 fe80::2351:b5ed:a087:180f/64 
+docker0          DOWN           172.17.0.1/16 
+
+### 3) Current IP addresses (ip addr show)
+# Full detail of IPv4/IPv6 addresses assigned to each interface
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 00:0c:29:fe:0a:6c brd ff:ff:ff:ff:ff:ff
+    altname enp2s1
+    inet 192.168.75.138/24 brd 192.168.75.255 scope global dynamic noprefixroute ens33
+       valid_lft 1552sec preferred_lft 1552sec
+    inet6 fe80::2351:b5ed:a087:180f/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+3: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default 
+    link/ether 4e:5c:70:86:32:c4 brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+
+### 4) Default gateway (ip route show default)
+# The router that traffic leaves through when no specific route matches
+default via 192.168.75.2 dev ens33 proto dhcp metric 100 
+
+### 5) Full routing table (ip route)
+default via 192.168.75.2 dev ens33 proto dhcp metric 100 
+169.254.0.0/16 dev ens33 scope link metric 1000 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+192.168.75.0/24 dev ens33 proto kernel scope link src 192.168.75.138 metric 100 
+
+### 6) DNS servers configured (/etc/resolv.conf)
+# Note: on Ubuntu 22.04 this points to the local systemd-resolved stub (127.0.0.53)
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search localdomain
+
+### 7) Real upstream DNS servers (resolvectl status)
+# The actual DNS servers systemd-resolved forwards queries to
+Link 2 (ens33)
+Current DNS Server: 192.168.75.2
+       DNS Servers: 192.168.75.2
+Link 3 (docker0)
