@@ -1,0 +1,42 @@
+=== netstat -tuln ===
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
+tcp        0      0 127.0.0.1:631           0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN     
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN     
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN     
+tcp6       0      0 ::1:631                 :::*                    LISTEN     
+tcp6       0      0 :::80                   :::*                    LISTEN     
+tcp6       0      0 :::22                   :::*                    LISTEN     
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                          
+udp        0      0 127.0.0.53:53           0.0.0.0:*                          
+udp        0      0 0.0.0.0:34377           0.0.0.0:*                          
+udp6       0      0 :::5353                 :::*                               
+udp6       0      0 :::54693                :::*                               
+
+=== ss -tuln ===
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*          
+udp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*          
+udp   UNCONN 0      0            0.0.0.0:34377      0.0.0.0:*          
+udp   UNCONN 0      0               [::]:5353          [::]:*          
+udp   UNCONN 0      0               [::]:54693         [::]:*          
+tcp   LISTEN 0      128        127.0.0.1:631        0.0.0.0:*          
+tcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+tcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*          
+tcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*          
+tcp   LISTEN 0      128            [::1]:631           [::]:*          
+tcp   LISTEN 0      511             [::]:80            [::]:*          
+tcp   LISTEN 0      128             [::]:22            [::]:*          
+
+=== active TCP connections ===
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+
+=== UDP sockets (all) ===
+State  Recv-Q Send-Q        Local Address:Port    Peer Address:PortProcess
+UNCONN 0      0                   0.0.0.0:5353         0.0.0.0:*          
+UNCONN 0      0             127.0.0.53%lo:53           0.0.0.0:*          
+ESTAB  0      0      192.168.75.138%ens33:68    192.168.75.254:67         
+UNCONN 0      0                   0.0.0.0:34377        0.0.0.0:*          
+UNCONN 0      0                      [::]:5353            [::]:*          
+UNCONN 0      0                      [::]:54693           [::]:*          
