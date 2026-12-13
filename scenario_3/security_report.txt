@@ -1,0 +1,39 @@
+Security Report
+Host : mahan-virtual-machine
+Date : 2026-12-13 11:36:14
+
+==============================================
+ 1) Remote IPs with more than 100 connections
+==============================================
+# Counts TCP/UDP connections per remote IP (ss), threshold = 100
+No IP has more than 100 connections (normal).
+
+# Top 5 IPs by connection count (for reference)
+      1 192.168.75.254
+      1 172.66.147.243
+
+==============================================
+ 2) Failed SSH login attempts
+==============================================
+Total failed attempts: 3
+
+# Failed attempts per source IP
+      3 127.0.0.1
+
+# Last 5 failed attempts
+Dec 13 11:30:24 mahan-virtual-machine sshd[8850]: Failed password for invalid user fakeuser from 127.0.0.1 port 55208 ssh2
+Dec 13 11:30:30 mahan-virtual-machine sshd[8855]: Failed password for invalid user fakeuser from 127.0.0.1 port 42762 ssh2
+Dec 13 11:30:47 mahan-virtual-machine sshd[8858]: Failed password for invalid user fakeuser from 127.0.0.1 port 42776 ssh2
+
+==============================================
+ 3) Remote IPs connected to non-standard ports (> 1000)
+==============================================
+# Established connections where the REMOTE port is > 1000
+# COUNT  REMOTE_IP:PORT
+
+# Established connections where the LOCAL port is > 1000 (client side)
+# COUNT  REMOTE_IP  (peers we are talking to from high local ports)
+      1 172.66.147.243
+
+# Local listening ports > 1000 (services exposed on this host)
+=============== END OF REPORT ===============
