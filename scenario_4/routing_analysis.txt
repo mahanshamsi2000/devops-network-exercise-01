@@ -1,0 +1,57 @@
+==================================================================
+ Routing Analysis - Scenario 4.2
+ Host : mahan-virtual-machine (Ubuntu 22.04, VMware NAT)
+ Date : 2026-12-13
+==================================================================
+
+1. Routing table
+------------------------------------------------------------------
+Commands: ip route   /   route -n
+
+  default via 192.168.75.2 dev ens33 proto dhcp metric 100
+  192.168.75.0/24 dev ens33 proto kernel scope link src 192.168.75.138
+  172.17.0.0/16   dev docker0 (linkdown)
+  169.254.0.0/16  dev ens33 scope link metric 1000
+
+Meaning:
+  - default route : everything that matches no other entry goes to the
+                    gateway 192.168.75.2 (VMware NAT router), learned by DHCP.
+  - 192.168.75.0/24 : directly connected network, delivered via ARP.
+  - 172.17.0.0/16 : Docker bridge; marked "linkdown" because no container runs.
+  - 169.254.0.0/16: IPv4 link-local range (used when DHCP fails).
+
+2. Path trace to 8.8.8.8
+------------------------------------------------------------------
+Commands: traceroute -n 8.8.8.8   /   mtr -n -r -c 5 8.8.8.8
+
+  Hop | Address       | Latency
+  ----+---------------+------------------------------------
+   1  | 192.168.75.2  | 7.8 / 7.5 / 7.1 ms  (traceroute, 3 probes)
+   2  | 8.8.8.8       | avg 0.6 ms, 0.0% loss (mtr)
+  3+  | * * *         | no reply (traceroute, hops 2-30)
+
+  mtr summary (5 packets):
+     hop 1  192.168.75.2  loss 0.0%  avg 1.4 ms  best 0.4  worst 5.2
+     hop 2  8.8.8.8       loss 0.0%  avg 0.6 ms  best 0.5  worst 0.7
+
+3. Interpretation (honest notes)
+------------------------------------------------------------------
+- Only hop 1 (the gateway) is a real router seen from this VM.
+- traceroute printed "* * *" for the remaining hops because the VMware NAT
+  engine does not forward the ICMP "time exceeded" messages that traceroute
+  depends on. It does NOT mean the internet is down: ping, DNS and curl work.
+- mtr shows 8.8.8.8 at hop 2 with 0.6 ms. A real internet path would take
+  many hops and tens of ms, so the NAT answers on behalf of the destination.
+  The real latency to 8.8.8.8 is therefore not measurable from this VM.
+- traceroute -I (ICMP mode) failed with "send: No route to host". The UFW
+  firewall enabled in scenario 3 was a possible cause (not verified).
+- On a physical or bridged network traceroute would list every router.
+
+4. What is a router?
+------------------------------------------------------------------
+A router is a Layer 3 device that connects different networks and forwards
+IP packets between them. It reads the destination IP of each packet, looks it
+up in its routing table and sends the packet to the best next hop. In this
+lab, 192.168.75.2 is the router: it is the default gateway between the VM and
+the internet.
+==================================================================
