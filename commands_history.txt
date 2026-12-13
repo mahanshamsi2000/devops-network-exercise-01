@@ -3,7 +3,6 @@
  1606  2026-12-13 09:28:43  cd ~/SHAMSI_network_01/
  1607  2026-12-13 09:28:43  git init
  1608  2026-12-13 09:28:43  git config user.name "mahanshamsi2000"
- 1609  2026-12-13 09:28:43  git config user.email "mahanshamsi777@gmail.com"
  1610  2026-12-13 09:28:43  tree -L 2 2>/dev/null || ls -R
  1611  2026-12-13 09:28:43  git branch -m main
  1612  2026-12-13 09:28:43  git config --global init.defaultBranch main
@@ -614,7 +613,6 @@ EOF
  1951  2026-12-13 12:02:31  wc -l commands_history.txt
  1952  2026-12-13 12:02:31  head -5 commands_history.txt
  1953  2026-12-13 12:02:38  grep -inE "password|passwd|token|secret|ssh-key|ghp_" commands_history.txt
- 1954  2026-12-13 12:02:48  grep -rn "mahanshamsi\|@gmail" . --include="*.txt" --include="*.md" | grep -v ".git/" | head
  1955  2026-12-13 12:02:55  git add -A
  1956  2026-12-13 12:02:55  git commit -m "docs: add README, installed packages and commands history"
  1957  2026-12-13 12:02:55  git log --oneline | head -3
