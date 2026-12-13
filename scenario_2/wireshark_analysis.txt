@@ -1,0 +1,85 @@
+==================================================================
+ Wireshark / tshark Analysis Report - Scenario 2.2
+ Files analysed : http_capture.pcap (24 packets)
+                  dns_capture.pcap  (22 packets)
+ Tools          : Wireshark (GUI) + tshark (CLI, used to get exact numbers)
+ Screenshots    : see ./screenshots/
+==================================================================
+
+Q1. How many TCP connections were established?
+------------------------------------------------------------------
+Answer: 2 TCP connections (both complete: handshake, data, teardown).
+
+Method : display filter  tcp.flags.syn==1 && tcp.flags.ack==0
+         (counts SYN packets without ACK = new connection attempts)
+         Cross-checked with Statistics -> Conversations -> TCP.
+
+  # | Client                 | Server                | Frames | Bytes | Duration
+  1 | 192.168.75.138:36372   | 34.223.124.45:80      |   13   | 5,083 | 7.43 s
+    |                        | (neverssl.com)        |        |       |
+  2 | 192.168.75.138:57074   | 104.20.23.154:80      |   11   | 1,646 | 1.34 s
+    |                        | (example.com)         |        |       |
+
+Total frames = 13 + 11 = 24 (equal to the packets in the capture).
+Screenshot: screenshots/01_tcp_conversations.png
+            screenshots/03_tcp_handshake_http.png
+            screenshots/05_graphical_handshake.png (flow graph)
+
+
+Q2. How many DNS queries were recorded, and for which domains?
+------------------------------------------------------------------
+Answer: 11 DNS queries (and 11 matching responses = 22 packets).
+
+Method : tshark -r dns_capture.pcap -Y "dns.flags.response==0"
+                -T fields -e dns.qry.name -e dns.qry.type
+
+  Domain                          | A (type 1) | AAAA (type 28)
+  --------------------------------+------------+---------------
+  github.com                      |     1      |       1
+  google.com                      |     1      |       1
+  wikipedia.org                   |     1      |       1
+  debian.org                      |     1      |       1
+  kernel.org                      |     1      |       1
+  connectivity-check.ubuntu.com   |     1      |       -
+  --------------------------------+------------+---------------
+  Total                           |     6      |       5   = 11
+
+Notes:
+  * The first 5 domains were generated manually with nslookup.
+  * connectivity-check.ubuntu.com is an automatic background query
+    made by Ubuntu (NetworkManager connectivity check).
+  * All queries went to 192.168.75.2 (VMware NAT DNS) on UDP port 53.
+Screenshot: screenshots/04_dns_queries.png
+
+
+Q3. Is there packet loss? (TCP retransmission check)
+------------------------------------------------------------------
+Answer: NO. 0 retransmissions were found.
+
+Method : display filter  tcp.analysis.retransmission
+         tshark -r http_capture.pcap -Y "tcp.analysis.retransmission" | wc -l
+         -> 0
+Also: tcpdump reported "0 packets dropped by kernel" for all captures,
+and every connection ended cleanly with FIN/ACK.
+Screenshot: screenshots/02_retransmission_filter.png
+
+
+Q4. What is the average response time (RTT)?
+------------------------------------------------------------------
+Answer: average TCP ACK RTT = 0.734 ms (13 samples).
+
+Method : tshark -r http_capture.pcap -Y "tcp.analysis.ack_rtt"
+                -T fields -e tcp.analysis.ack_rtt | awk (average)
+
+  Min = 0.023 ms    Max = 6.229 ms    Average = 0.734 ms
+
+Interpretation / honest caveat:
+  This RTT measures the time between a packet and its ACK as seen on
+  this VM. Because VMware NAT answers on behalf of the remote server,
+  the value reflects the VM <-> NAT gateway delay, not the true
+  internet latency to neverssl.com or example.com.
+
+  Application-level response time is much larger: for neverssl.com
+  the HTTP "200 OK" arrived about 6.4 s after the GET request
+  (TCP was fast, the delay was on the server/path side).
+==================================================================

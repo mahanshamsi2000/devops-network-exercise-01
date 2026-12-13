@@ -1,0 +1,92 @@
+==================================================================
+ tcpdump Traffic Analysis Report - Scenario 2.1
+ Host      : mahan-virtual-machine (Ubuntu 22.04, VMware NAT)
+ Interface : ens33  (192.168.75.138/24)
+ Date      : 2026-12-13
+==================================================================
+
+1. COMMANDS USED
+------------------------------------------------------------------
+# HTTP capture (max 30 seconds OR 100 packets, whichever comes first)
+sudo timeout 30 tcpdump -i ens33 port 80 -w http_capture.pcap -c 100
+
+# DNS capture (max 30 seconds OR 50 packets)
+sudo timeout 30 tcpdump -i ens33 port 53 -w dns_capture.pcap -c 50
+
+# Extra: loopback capture for local nginx traffic
+sudo timeout 10 tcpdump -i lo port 80 -w http_local_capture.pcap -c 50
+
+# Reading the files back
+tcpdump -nn -r http_capture.pcap
+tcpdump -nn -A -r http_capture.pcap
+
+Note on "30 seconds vs -c 100": the exercise mentions both a time limit
+and a packet count. 'timeout 30' enforces the 30-second limit and '-c'
+caps the packet count; the capture stops at whichever is reached first.
+Traffic was generated at the same time with curl (neverssl.com and
+example.com).
+
+2. HTTP CAPTURE (http_capture.pcap) - 24 packets
+------------------------------------------------------------------
+Two complete HTTP conversations were observed on ens33:
+
+ a) neverssl.com  -> 34.223.124.45:80  (client port 36372)
+    Server header : Apache/2.4.68
+    Response      : HTTP/1.1 200 OK (about 3961 bytes of body data)
+
+ b) example.com   -> 104.20.23.154:80  (client port 57074)
+    Server header : cloudflare
+    Response      : HTTP/1.1 200 OK (933 bytes)
+
+Observed TCP lifecycle for each connection:
+  - Three-way handshake: SYN -> SYN-ACK -> ACK
+  - Request : GET / HTTP/1.1  (flags PSH,ACK) - plain text, not encrypted
+  - Response: HTTP/1.1 200 OK
+  - Teardown: FIN/ACK exchanged by both sides
+
+Observations:
+  * HTTP is unencrypted: method, path and the "Host:" header are readable
+    in the capture. This is why HTTPS (port 443) should be used in
+    production.
+  * Client uses random high source ports (36372, 57074) and the server
+    always answers from port 80.
+  * Server response time for neverssl.com was about 6.4 seconds
+    (GET at 09:54:00.97, response at 09:54:07.36); the TCP handshake
+    itself took only about 1 ms, so the delay was on the application
+    side (server/network path), not in the TCP connection setup.
+  * No retransmissions or duplicate ACKs were visible in the capture.
+
+3. DNS CAPTURE (dns_capture.pcap) - 22 packets
+------------------------------------------------------------------
+  - 11 queries + 11 responses
+  - DNS server used: 192.168.75.2 (the VMware NAT gateway), port 53/UDP
+  - Domains queried: github.com, google.com, wikipedia.org, debian.org,
+    kernel.org (each with an A and an AAAA query), plus one automatic
+    query for connectivity-check.ubuntu.com (Ubuntu's connectivity check)
+  - A-record answers: github.com 1 record, google.com 6 records,
+    wikipedia.org 1 record, debian.org 4 records, kernel.org 1 record
+  - AAAA answers had 0 records ("0/0/0"): the response was valid but
+    empty, because this NAT network provides no IPv6 connectivity
+  - Response times: A-record answers took about 120-150 ms (the DNS
+    server had to resolve them recursively); the empty AAAA answers
+    came back in about 1 ms
+  - The "+" after the query ID means the Recursion Desired flag is set:
+    the local resolver asked the upstream server to resolve it fully
+  - Systemd-resolved listens on 127.0.0.53 and forwards the requests to
+    192.168.75.2, which is why the queries appear on ens33 coming from
+    192.168.75.138
+
+4. LOOPBACK CAPTURE (http_local_capture.pcap)
+------------------------------------------------------------------
+Requests to http://localhost never leave the machine, so they appear
+on interface 'lo' (127.0.0.1) and NOT on ens33. The capture shows the
+same TCP pattern (handshake, GET /, 200 OK with 859 bytes = the nginx
+default page, FIN). The 30 packets in the file are 3 curl requests.
+
+5. SUMMARY
+------------------------------------------------------------------
+  - HTTP traffic: 2 connections, both successful (200 OK), no packet loss
+  - DNS traffic : all queries answered by 192.168.75.2, no failures
+  - 0 packets dropped by the kernel in all captures
+  - Files: http_capture.pcap, dns_capture.pcap, http_local_capture.pcap
+==================================================================
